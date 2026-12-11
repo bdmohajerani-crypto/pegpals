@@ -3,224 +3,488 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Peg Pals — Meet new friends in Winnipeg</title>
-<meta name="description" content="Peg Pals is a friendly Winnipeg group for meeting new people: brunches, coffee nights, skate nights, walks and more. Everyone welcome.">
-<meta property="og:title" content="Peg Pals — Meet new friends in Winnipeg">
-<meta property="og:description" content="Brunches, coffee nights, skate nights and more. A low-pressure way to make friends in Winnipeg.">
+<title>Peg Pals — Every Winnipeg event, and small-group hangouts to go with them</title>
+<meta name="description" content="Peg Pals is Winnipeg's friendliest way to get out more: one directory of everything happening in the city, plus small ten-person meetups at cafés, restaurants and the movies.">
+<meta property="og:title" content="Peg Pals — Winnipeg's event directory and small-group meetups">
+<meta property="og:description" content="One membership. Every Winnipeg event in one place, and ten-person hangouts where you actually meet people.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://pegpals.social/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e8512f'/%3E%3Ccircle cx='23' cy='27' r='8' fill='%23fff4e6'/%3E%3Ccircle cx='41' cy='27' r='8' fill='%23fff4e6'/%3E%3Cpath d='M16 46c4-8 28-8 32 0' stroke='%23fff4e6' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://www.pegpals.social/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Ccircle cx='80' cy='80' r='72' fill='%23142a4f'/%3E%3Ccircle cx='80' cy='80' r='72' fill='none' stroke='%23f4b63f' stroke-width='6'/%3E%3Ccircle cx='80' cy='58' r='17' fill='%23ffd166'/%3E%3Cpath d='M30 128C50 110 62 108 80 100' stroke='%23e2573b' stroke-width='8' fill='none' stroke-linecap='round'/%3E%3Cpath d='M130 128C110 110 98 108 80 100' stroke='%235aa9e6' stroke-width='8' fill='none' stroke-linecap='round'/%3E%3Cpath d='M80 100v34' stroke='%239ad0ff' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#fff7ee; --ink:#1f1a17; --muted:#6b5f58; --brand:#e8512f; --brand-dark:#c43f21;
-    --sky:#cfe6f2; --mint:#d8efe3; --sun:#ffe3a3; --card:#ffffff; --line:#eadfd3;
-    --radius:18px; --max:1080px;
+    --night:#14213d; --ink:#1c2340; --muted:#5d6478; --cream:#fbf6ee; --paper:#ffffff;
+    --gold:#f4b63f; --gold-2:#ffd166; --red:#c1452c; --red-2:#e2573b; --sky:#5aa9e6; --sky-2:#d8ebf5; --crocus:#7c6bd0; --crocus-2:#e9e4ff;
+    --line:#e9e1d3; --r:22px; --max:1120px;
+    --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:17px}
-  a{color:var(--brand-dark)}
-  img{max-width:100%}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--serif);letter-spacing:-.01em;line-height:1.1;margin:0}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--gold)}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:40rem}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer;font-size:1rem}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(20,33,61,.15)}
+  .btn.gold{background:var(--gold);color:var(--night)}
+  .btn.night{background:var(--night);color:#fff}
+  .btn.ghost{border-color:currentColor;background:transparent}
+  .btn.light{background:#fff;color:var(--night)}
 
-  header{position:sticky;top:0;background:rgba(255,247,238,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem;text-decoration:none;color:var(--ink);letter-spacing:-.01em}
-  .logo svg{width:34px;height:34px}
-  nav a{text-decoration:none;color:var(--ink);font-weight:700;margin-left:22px;font-size:.95rem}
-  nav a:hover{color:var(--brand)}
-  .nav .cta{background:var(--brand);color:#fff;padding:10px 16px;border-radius:999px}
-  .nav .cta:hover{background:var(--brand-dark);color:#fff}
-  .menu-btn{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer}
-  @media(max-width:720px){
-    nav{display:none;position:absolute;left:0;right:0;top:66px;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 20px 18px}
-    nav.open{display:flex;flex-direction:column;gap:14px}
-    nav a{margin:0}
-    .menu-btn{display:block}
+  /* ===== reveal animations ===== */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
+
+  /* ===== header ===== */
+  header{position:sticky;top:0;z-index:50;background:rgba(251,246,238,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(20,33,61,.06)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand svg{width:44px;height:44px}
+  .brand b{font-family:var(--serif);font-size:1.45rem;font-weight:700;color:var(--night)}
+  .brand small{display:block;font-size:.62rem;letter-spacing:.22em;font-weight:700;color:var(--red);margin-top:-3px}
+  nav{display:flex;align-items:center;gap:26px}
+  nav a{text-decoration:none;font-weight:600;font-size:.93rem;color:var(--ink);opacity:.85}
+  nav a:hover{opacity:1;color:var(--red)}
+  nav .btn{padding:10px 18px}
+  .burger{display:none;background:none;border:0;font-size:1.7rem;cursor:pointer;color:var(--night)}
+  @media(max-width:860px){
+    nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--cream);flex-direction:column;align-items:flex-start;padding:16px 22px 22px;gap:16px;border-bottom:1px solid var(--line)}
+    nav.open{display:flex}
+    .burger{display:block}
   }
 
-  .hero{padding:64px 0 48px;position:relative;overflow:hidden}
-  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-  .eyebrow{display:inline-block;background:var(--sun);padding:6px 12px;border-radius:999px;font-weight:800;font-size:.85rem;letter-spacing:.02em}
-  h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.08;margin:18px 0 14px;letter-spacing:-.02em}
-  h1 span{color:var(--brand)}
-  .lead{font-size:1.15rem;color:var(--muted);max-width:34rem}
-  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-  .btn{display:inline-block;padding:14px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent}
-  .btn.primary{background:var(--brand);color:#fff}
-  .btn.primary:hover{background:var(--brand-dark)}
-  .btn.ghost{border-color:var(--ink);color:var(--ink)}
-  .btn.ghost:hover{background:var(--ink);color:#fff}
-  .hero-art{position:relative;aspect-ratio:1/1;width:100%;max-width:420px;margin:0 auto}
-  .blob{position:absolute;border-radius:50%;}
-  .b1{width:70%;height:70%;background:var(--sky);left:0;top:8%}
-  .b2{width:55%;height:55%;background:var(--mint);right:0;bottom:0}
-  .b3{width:38%;height:38%;background:var(--sun);right:8%;top:0}
-  .faces{position:absolute;inset:0;display:grid;place-items:center}
-  .faces svg{width:78%;height:78%}
-  @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:300px}}
+  /* ===== hero ===== */
+  .hero{position:relative;min-height:92vh;display:grid;align-items:end;color:#fff;overflow:hidden;isolation:isolate}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.08);animation:kb 18s ease-out forwards}
+  @keyframes kb{to{transform:scale(1)}}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,33,61,.15) 0%,rgba(20,33,61,.35) 45%,rgba(20,33,61,.92) 100%)}
+  .hero .wrap{padding-top:120px;padding-bottom:70px;width:100%}
+  .hero h1{font-size:clamp(2.6rem,6.2vw,5rem);max-width:15ch;font-weight:600}
+  .hero h1 em{font-style:italic;color:var(--gold-2)}
+  .hero p{max-width:36rem;font-size:1.15rem;color:rgba(255,255,255,.86);margin:22px 0 30px}
+  .hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .hero .pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 14px;font-size:.85rem;font-weight:600;backdrop-filter:blur(6px)}
+  .hero .pill i{width:8px;height:8px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 0 0 rgba(255,209,102,.7);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,209,102,0)}100%{box-shadow:0 0 0 0 rgba(255,209,102,0)}}
+  .credit{position:absolute;right:14px;bottom:10px;font-size:.68rem;color:rgba(255,255,255,.55)}
+  .credit a{color:inherit}
+  .scrollhint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.5);border-radius:14px}
+  .scrollhint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:drop 1.8s infinite}
+  @keyframes drop{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 
-  section{padding:56px 0}
-  h2{font-size:clamp(1.6rem,3.2vw,2.2rem);margin:0 0 10px;letter-spacing:-.01em}
-  .sub{color:var(--muted);margin:0 0 28px;max-width:40rem}
-  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-  .card .ico{font-size:1.9rem;line-height:1;margin-bottom:12px}
-  .card h3{margin:0 0 6px;font-size:1.1rem}
-  .card p{margin:0;color:var(--muted);font-size:.97rem}
+  /* ===== ticker ===== */
+  .ticker{background:var(--night);color:#fff;overflow:hidden;padding:14px 0;border-top:3px solid var(--gold)}
+  .ticker .track{display:flex;gap:48px;white-space:nowrap;animation:tick 40s linear infinite;width:max-content}
+  .ticker span{font-weight:600;font-size:.95rem;opacity:.9}
+  .ticker span::before{content:"✦";color:var(--gold);margin-right:14px}
+  @keyframes tick{to{transform:translateX(-50%)}}
 
-  .steps{counter-reset:s}
-  .steps .card{position:relative;padding-top:56px}
-  .steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:16px;left:22px;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:900;display:grid;place-items:center}
+  section{padding:96px 0}
+  .sec-head{max-width:46rem;margin-bottom:46px}
+  .sec-head h2{font-size:clamp(2rem,4.2vw,3rem);margin:12px 0 14px}
 
-  .events{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .ev{display:grid;grid-template-columns:86px 1fr auto;gap:18px;align-items:center;padding:16px 0;border-bottom:1px dashed var(--line)}
-  .ev:last-child{border-bottom:0}
-  .date{background:var(--bg);border:1px solid var(--line);border-radius:14px;text-align:center;padding:8px 4px;font-weight:900;line-height:1.1}
-  .date small{display:block;font-weight:700;color:var(--muted);font-size:.75rem;text-transform:uppercase}
-  .ev h3{margin:0;font-size:1.05rem}
-  .ev p{margin:2px 0 0;color:var(--muted);font-size:.93rem}
-  .tag{font-size:.8rem;font-weight:800;padding:6px 10px;border-radius:999px;background:var(--mint)}
-  @media(max-width:600px){.ev{grid-template-columns:70px 1fr}.ev .tag{display:none}}
+  /* ===== two paths ===== */
+  .paths{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .path{position:relative;border-radius:var(--r);padding:34px;overflow:hidden;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;text-decoration:none;isolation:isolate}
+  .path img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .path:hover img{transform:scale(1.06)}
+  .path::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,33,61,0) 20%,rgba(20,33,61,.9) 100%)}
+  .path .tag{align-self:flex-start;background:var(--gold);color:var(--night);font-weight:700;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:auto}
+  .path h3{font-size:1.9rem;margin:14px 0 8px}
+  .path p{margin:0 0 16px;color:rgba(255,255,255,.85)}
+  .path .go{font-weight:700;color:var(--gold-2)}
+  @media(max-width:800px){.paths{grid-template-columns:1fr}.path{min-height:300px}}
 
-  .rules{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-  .rule{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-  .rule b{display:block}
-  .rule span{color:var(--muted);font-size:.95rem}
-  .check{flex:none;width:26px;height:26px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-weight:900;color:#1d6b4a}
+  /* ===== directory ===== */
+  .directory{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .search{display:flex;gap:10px;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 20px;max-width:640px;margin-bottom:26px}
+  .search input{flex:1;border:0;background:transparent;font:inherit;font-size:1rem;outline:none;color:var(--ink)}
+  .search .btn{padding:10px 18px}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:.88rem;font-weight:600;cursor:pointer;transition:.2s}
+  .chip:hover,.chip.on{background:var(--night);color:#fff;border-color:var(--night)}
+  .egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+  .ev{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;transition:transform .3s,box-shadow .3s;position:relative}
+  .ev:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,33,61,.1)}
+  .ev .ph{height:150px;background:linear-gradient(135deg,var(--sky-2),var(--crocus-2));display:grid;place-items:center;font-size:2.4rem}
+  .ev .ph.a{background:linear-gradient(135deg,#ffe8c2,#ffd166)}
+  .ev .ph.b{background:linear-gradient(135deg,#d8ebf5,#9ad0ff)}
+  .ev .ph.c{background:linear-gradient(135deg,#fde1d9,#f6a08c)}
+  .ev .ph.d{background:linear-gradient(135deg,#e9e4ff,#b9a4ff)}
+  .ev .body{padding:16px 18px 18px}
+  .ev .when{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+  .ev h4{margin:6px 0 4px;font-size:1.05rem;font-family:var(--sans)}
+  .ev p{margin:0;font-size:.9rem;color:var(--muted)}
+  .ev .cat{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.9);border-radius:999px;padding:4px 10px;font-size:.72rem;font-weight:700}
+  .ev.locked .body{filter:blur(4px);user-select:none}
+  .ev.locked::after{content:"🔒  Members only";position:absolute;inset:auto 0 22px 0;text-align:center;font-weight:700;font-size:.9rem}
+  .dir-note{margin-top:28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.95rem}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+  .stat{background:var(--cream);border-radius:18px;padding:22px;border:1px solid var(--line)}
+  .stat b{display:block;font-family:var(--serif);font-size:2.4rem;color:var(--night);line-height:1}
+  .stat span{font-size:.9rem;color:var(--muted)}
+  @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
 
-  .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
-  .faq summary{font-weight:800;cursor:pointer}
+  /* ===== pricing ===== */
+  .pricing{background:var(--night);color:#fff;position:relative;overflow:hidden}
+  .pricing::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(124,107,208,.45),transparent 60%);top:-250px;right:-200px;animation:float 12s ease-in-out infinite alternate}
+  .pricing::after{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(244,182,63,.35),transparent 60%);bottom:-300px;left:-200px;animation:float 14s ease-in-out infinite alternate-reverse}
+  @keyframes float{to{transform:translate(40px,30px)}}
+  .pricing .wrap{position:relative;z-index:1}
+  .pricing .lead{color:rgba(255,255,255,.75)}
+  .pricing .eyebrow{color:var(--gold-2)}
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:860px}
+  .plan{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:32px;backdrop-filter:blur(8px);transition:transform .3s}
+  .plan:hover{transform:translateY(-6px)}
+  .plan.best{background:#fff;color:var(--night);border-color:#fff;position:relative}
+  .plan.best::before{content:"Best value";position:absolute;top:-14px;left:28px;background:var(--gold);color:var(--night);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+  .plan h3{font-size:1.4rem}
+  .price{font-family:var(--serif);font-size:3rem;margin:12px 0 2px;line-height:1}
+  .price small{font-family:var(--sans);font-size:1rem;font-weight:500;opacity:.7}
+  .plan ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px}
+  .plan li{display:flex;gap:10px;align-items:flex-start;font-size:.97rem}
+  .plan li::before{content:"✓";color:var(--gold);font-weight:800;flex:none}
+  .plan.best li::before{color:var(--red)}
+  .plan .btn{width:100%;justify-content:center}
+  .fine{margin-top:22px;font-size:.85rem;color:rgba(255,255,255,.6);max-width:860px}
+  @media(max-width:720px){.plans{grid-template-columns:1fr}}
+
+  /* ===== meetups ===== */
+  .meet-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .meet-photo{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
+  .meet-photo img{width:100%;height:100%;object-fit:cover}
+  .meet-photo .card{position:absolute;left:18px;right:18px;bottom:18px;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 20px 50px rgba(0,0,0,.25);animation:bob 5s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px)}}
+  .meet-photo .card b{display:block;font-size:1rem}
+  .meet-photo .card span{font-size:.85rem;color:var(--muted)}
+  .seats{display:flex;gap:4px;margin-top:10px}
+  .seats i{width:18px;height:18px;border-radius:50%;background:var(--gold)}
+  .seats i.o{background:var(--line)}
+  .steps{display:grid;gap:18px;margin-top:30px}
+  .step{display:flex;gap:16px;align-items:flex-start}
+  .step .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--night);color:var(--gold-2);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.1rem}
+  .step b{display:block;font-size:1.05rem}
+  .step span{color:var(--muted);font-size:.97rem}
+  @media(max-width:860px){.meet-grid{grid-template-columns:1fr}.meet-photo{aspect-ratio:4/3}}
+
+  .hangs{margin-top:70px}
+  .hang-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .hang{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;transition:transform .3s,box-shadow .3s}
+  .hang:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,33,61,.1)}
+  .hang .ico{font-size:1.8rem}
+  .hang h4{margin:10px 0 4px;font-size:1.1rem;font-family:var(--sans)}
+  .hang p{margin:0;color:var(--muted);font-size:.93rem}
+  .bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin:14px 0 6px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red-2));width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+  .in .bar i{width:var(--w)}
+  .hang small{font-size:.8rem;font-weight:700;color:var(--red)}
+
+  /* ===== gallery ===== */
+  .gallery{padding:0 0 96px}
+  .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .strip figure{margin:0;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4}
+  .strip img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .strip figure:hover img{transform:scale(1.08)}
+  .strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;color:#fff;font-weight:600;font-size:.95rem;background:linear-gradient(transparent,rgba(20,33,61,.85))}
+  .strip figure:nth-child(2),.strip figure:nth-child(4){transform:translateY(28px)}
+  @media(max-width:760px){.strip{grid-template-columns:1fr 1fr}.strip figure:nth-child(2),.strip figure:nth-child(4){transform:none}}
+
+  /* ===== story ===== */
+  .story{background:#fff;border-top:1px solid var(--line)}
+  .story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .story img{border-radius:var(--r);aspect-ratio:1/1;object-fit:cover}
+  .story blockquote{margin:0;font-family:var(--serif);font-size:1.5rem;line-height:1.35;color:var(--night)}
+  .story .vals{display:grid;gap:14px;margin-top:26px}
+  .val{display:flex;gap:12px;align-items:flex-start}
+  .val i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--crocus-2);color:var(--crocus);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.85rem}
+  .val span{font-size:.97rem;color:var(--muted)}
+  .val b{display:block;color:var(--ink)}
+  @media(max-width:860px){.story .wrap{grid-template-columns:1fr}}
+
+  /* ===== faq ===== */
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}
+  .faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  .faq summary::after{content:"+";font-size:1.4rem;color:var(--red);transition:transform .3s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
   .faq p{margin:10px 0 0;color:var(--muted)}
 
-  .join{background:var(--ink);color:#fff;border-radius:28px;padding:44px 28px;text-align:center}
-  .join h2{color:#fff}
-  .join p{color:#d9cfc7;max-width:36rem;margin:0 auto 22px}
-  .join .btn.primary{font-size:1.05rem}
-  .join .alt{margin-top:14px;font-size:.92rem;color:#bdb0a6}
-  .join .alt a{color:#ffd9a8}
+  /* ===== cta ===== */
+  .cta{padding:0 22px 96px}
+  .cta .box{max-width:var(--max);margin:0 auto;border-radius:30px;background:linear-gradient(135deg,var(--red) 0%,#d96a3a 50%,var(--gold) 100%);color:#fff;padding:60px 32px;text-align:center;position:relative;overflow:hidden}
+  .cta h2{font-size:clamp(2rem,4.5vw,3.2rem);max-width:20ch;margin:0 auto 14px}
+  .cta p{max-width:38rem;margin:0 auto 26px;color:rgba(255,255,255,.9)}
+  .cta .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .cta .deco{position:absolute;inset:0;pointer-events:none;opacity:.25}
+  .cta .deco span{position:absolute;border-radius:50%;background:#fff;animation:rise 9s linear infinite}
+  @keyframes rise{from{transform:translateY(120%)}to{transform:translateY(-140%)}}
 
-  footer{padding:34px 0 46px;color:var(--muted);font-size:.9rem}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer{padding:40px 0 50px;color:var(--muted);font-size:.88rem}
+  footer .top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:18px}
+  footer .links{display:flex;gap:18px;flex-wrap:wrap}
   footer a{color:var(--muted)}
+  footer .credits{font-size:.78rem;line-height:1.7}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="Peg Pals home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8512f"/><circle cx="23" cy="27" r="8" fill="#fff4e6"/><circle cx="41" cy="27" r="8" fill="#fff4e6"/><path d="M16 46c4-8 28-8 32 0" stroke="#fff4e6" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
-      Peg Pals
+    <a class="brand" href="#top" aria-label="Peg Pals home">
+      <svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="72" fill="#142a4f"/><circle cx="80" cy="80" r="72" fill="none" stroke="#f4b63f" stroke-width="5"/><circle cx="80" cy="58" r="17" fill="#ffd166"/><path d="M18 96Q50 84 80 90T142 96" fill="none" stroke="#f4b63f" stroke-width="3" stroke-linecap="round" opacity=".85"/><path d="M30 128C50 110 62 108 80 100" fill="none" stroke="#e2573b" stroke-width="7" stroke-linecap="round"/><path d="M130 128C110 110 98 108 80 100" fill="none" stroke="#5aa9e6" stroke-width="7" stroke-linecap="round"/><path d="M80 100v34" fill="none" stroke="#9ad0ff" stroke-width="7" stroke-linecap="round"/><g transform="translate(80 100)" fill="#b9a4ff"><ellipse rx="5" ry="11"/><ellipse rx="5" ry="11" transform="rotate(60)"/><ellipse rx="5" ry="11" transform="rotate(120)"/></g><circle cx="80" cy="100" r="4.5" fill="#ffd166"/></svg>
+      <span><b>Peg Pals</b><small>WINNIPEG · MANITOBA</small></span>
     </a>
-    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
     <nav id="nav">
-      <a href="#what">What we do</a>
-      <a href="#events">Events</a>
-      <a href="#how">How it works</a>
+      <a href="#directory">Event directory</a>
+      <a href="#meetups">Small-group hangs</a>
+      <a href="#pricing">Membership</a>
+      <a href="#story">Our story</a>
       <a href="#faq">FAQ</a>
-      <a href="#join" class="cta">Join us</a>
+      <a href="#pricing" class="btn gold">Become a Pal</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
+
+  <!-- HERO -->
   <section class="hero">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Winnipeg%20Skyline%20from%20Esplanade%20Riel%2C%20Winnipeg%2C%20Manitoba%20(43067859145).jpg?width=2000" alt="Winnipeg skyline seen from the Esplanade Riel bridge over the Red River" fetchpriority="high">
     <div class="wrap">
-      <div>
-        <span class="eyebrow">📍 Winnipeg, Manitoba</span>
-        <h1>New in town or just want <span>new friends</span>? Come hang out.</h1>
-        <p class="lead">Peg Pals is a friendly, low-pressure group for meeting people in Winnipeg. Brunches, coffee nights, skate nights at The Forks, walks along the river — small plans, real conversations.</p>
-        <div class="btns">
-          <a class="btn primary" href="#join">Join the next meetup</a>
-          <a class="btn ghost" href="#events">See upcoming events</a>
-        </div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-        <div class="faces">
-          <svg viewBox="0 0 200 200">
-            <g>
-              <circle cx="62" cy="80" r="34" fill="#e8512f"/><circle cx="52" cy="74" r="5" fill="#fff4e6"/><circle cx="72" cy="74" r="5" fill="#fff4e6"/><path d="M48 92q14 12 28 0" stroke="#fff4e6" stroke-width="4" fill="none" stroke-linecap="round"/>
-              <circle cx="138" cy="80" r="34" fill="#1d6b4a"/><circle cx="128" cy="74" r="5" fill="#fff4e6"/><circle cx="148" cy="74" r="5" fill="#fff4e6"/><path d="M124 92q14 12 28 0" stroke="#fff4e6" stroke-width="4" fill="none" stroke-linecap="round"/>
-              <circle cx="100" cy="140" r="34" fill="#2b5fa8"/><circle cx="90" cy="134" r="5" fill="#fff4e6"/><circle cx="110" cy="134" r="5" fill="#fff4e6"/><path d="M86 152q14 12 28 0" stroke="#fff4e6" stroke-width="4" fill="none" stroke-linecap="round"/>
-            </g>
-          </svg>
-        </div>
+      <span class="pill rv in"><i></i> Now welcoming founding members in Winnipeg</span>
+      <h1 class="rv in d1" style="margin-top:22px">Everything happening in Winnipeg. <em>And someone to go with.</em></h1>
+      <p class="rv in d2">Peg Pals puts every concert, market, skate night, comedy show and pop-up in the city into one clean directory — then fills the gap most apps leave open: ten-person hangouts at cafés, restaurants and the movies, where you actually meet people.</p>
+      <div class="btns rv in d3">
+        <a class="btn gold" href="#pricing">Become a Pal</a>
+        <a class="btn light" href="#directory">Browse the directory</a>
       </div>
     </div>
+    <div class="scrollhint" aria-hidden="true"></div>
+    <div class="credit">Photo: Ken Lund, CC BY-SA 2.0</div>
   </section>
 
-  <section id="what">
-    <div class="wrap">
-      <h2>What we do</h2>
-      <p class="sub">Simple, regular plans that are easy to show up to — even if you come alone. Most people do.</p>
-      <div class="grid">
-        <div class="card"><div class="ico">🥞</div><h3>Weekend brunches</h3><p>Saturday or Sunday mornings at a local spot. Split the bill, share the hash browns.</p></div>
-        <div class="card"><div class="ico">☕</div><h3>Coffee nights</h3><p>Weeknight coffee or tea in Osborne, the Exchange or Corydon. One hour, no pressure.</p></div>
-        <div class="card"><div class="ico">⛸️</div><h3>Skate nights</h3><p>Winter evenings on the river trail or at The Forks. Rentals nearby, hot chocolate after.</p></div>
-        <div class="card"><div class="ico">🚶</div><h3>Walks &amp; parks</h3><p>Assiniboine Park, the river walk, or a quick loop downtown when the weather plays nice.</p></div>
-        <div class="card"><div class="ico">🎲</div><h3>Games &amp; trivia</h3><p>Board-game cafés and pub trivia — the easiest way to talk to strangers.</p></div>
-        <div class="card"><div class="ico">🍜</div><h3>Try-a-new-place dinners</h3><p>One new restaurant a month. Someone always knows a hidden gem.</p></div>
-      </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      <span>Festivals</span><span>Live music</span><span>Comedy nights</span><span>Markets &amp; pop-ups</span><span>Skating at The Forks</span><span>Jets &amp; Goldeyes games</span><span>Gallery openings</span><span>Food trucks</span><span>Trivia</span><span>Board-game cafés</span><span>Theatre</span><span>River walks</span><span>Workshops</span><span>Patio season</span>
+      <span>Festivals</span><span>Live music</span><span>Comedy nights</span><span>Markets &amp; pop-ups</span><span>Skating at The Forks</span><span>Jets &amp; Goldeyes games</span><span>Gallery openings</span><span>Food trucks</span><span>Trivia</span><span>Board-game cafés</span><span>Theatre</span><span>River walks</span><span>Workshops</span><span>Patio season</span>
     </div>
-  </section>
+  </div>
 
-  <section id="events" class="events">
-    <div class="wrap">
-      <h2>Upcoming events</h2>
-      <p class="sub">Exact times and places are shared in the group chat a few days before. Everything is free to attend — you only pay for what you order.</p>
-      <div class="ev"><div class="date"><small>Sat</small>Dec<br>13</div><div><h3>Weekend brunch</h3><p>Osborne Village · 10:30 am · spot shared in the group chat</p></div><span class="tag">Brunch</span></div>
-      <div class="ev"><div class="date"><small>Wed</small>Dec<br>17</div><div><h3>Coffee night</h3><p>Exchange District · 7:00 pm · one hour, drop in any time</p></div><span class="tag">Coffee</span></div>
-      <div class="ev"><div class="date"><small>Sat</small>Dec<br>20</div><div><h3>Skate night at The Forks</h3><p>6:30 pm · meet by the canopy · rentals available</p></div><span class="tag">Skate</span></div>
-      <div class="ev"><div class="date"><small>Sun</small>Jan<br>4</div><div><h3>New year brunch</h3><p>Corydon Avenue · 11:00 am · bring a friend if you like</p></div><span class="tag">Brunch</span></div>
-    </div>
-  </section>
-
+  <!-- TWO PATHS -->
   <section id="how">
     <div class="wrap">
-      <h2>How it works</h2>
-      <p class="sub">No apps to download, no membership fee, no awkward icebreakers.</p>
-      <div class="grid steps">
-        <div class="card"><h3>Join the group chat</h3><p>Tap the button below and say hi. That's it — you're a Pal.</p></div>
-        <div class="card"><h3>Pick an event</h3><p>We post two to four meetups a week. RSVP in the chat so the host knows how many seats to grab.</p></div>
-        <div class="card"><h3>Show up</h3><p>Look for the orange Peg Pals sticker on the table. The host introduces everyone.</p></div>
-        <div class="card"><h3>Keep in touch</h3><p>Swap numbers if you click, or just see each other at the next one.</p></div>
+      <div class="sec-head rv">
+        <span class="eyebrow">One membership, two doors</span>
+        <h2>Know what's on. Then go with people.</h2>
+        <p class="lead">Winnipeg has more going on than any one feed shows you — and going alone is the reason most of it gets skipped. Peg Pals fixes both halves.</p>
+      </div>
+      <div class="paths">
+        <a class="path rv" href="#directory">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Albert%20Street%2C%20Exchange%20District%2C%20Winnipeg.jpg?width=1200" alt="Albert Street in Winnipeg's Exchange District" loading="lazy">
+          <span class="tag">The directory</span>
+          <h3>Every Winnipeg event, one place.</h3>
+          <p>Curated daily from venues, festivals, community boards and the stuff that never makes it to a poster. Filter by night, neighbourhood, price and vibe.</p>
+          <span class="go">See what's on →</span>
+        </a>
+        <a class="path rv d1" href="#meetups">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Winnipeg%20(6387131115).jpg?width=1200" alt="A café on Albert Street in Winnipeg's Exchange District" loading="lazy">
+          <span class="tag">Small-group hangs</span>
+          <h3>Ten people. One table. No pressure.</h3>
+          <p>We host the plan — a café, a restaurant, a movie — and cap it at ten so everyone gets a real conversation, not a crowd.</p>
+          <span class="go">How it works →</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section id="vibe">
+  <!-- DIRECTORY -->
+  <section id="directory" class="directory">
     <div class="wrap">
-      <h2>The vibe</h2>
-      <p class="sub">A few things we keep to so everyone feels comfortable.</p>
-      <div class="rules">
-        <div class="rule"><div class="check">✓</div><div><b>Everyone's welcome</b><span>Newcomers, students, long-time Winnipeggers, every age and background.</span></div></div>
-        <div class="rule"><div class="check">✓</div><div><b>Come alone, that's the point</b><span>Most people arrive solo. Nobody will be left standing at the edge.</span></div></div>
-        <div class="rule"><div class="check">✓</div><div><b>Friends, not dating</b><span>This is a friendship group. Please keep it that way.</span></div></div>
-        <div class="rule"><div class="check">✓</div><div><b>Be kind, be on time</b><span>Say hello to the person who just walked in. Cancel in the chat if you can't make it.</span></div></div>
+      <div class="sec-head rv">
+        <span class="eyebrow">The Winnipeg event directory</span>
+        <h2>Stop checking eleven feeds. Check one.</h2>
+        <p class="lead">Our team combs venue calendars, festival lineups, community groups and local organizers every single day. Members get the full list, saved searches and a Thursday "this weekend" email built for Winnipeg.</p>
+      </div>
+      <form class="search rv" onsubmit="event.preventDefault();document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">
+        <span aria-hidden="true">🔎</span>
+        <input type="text" placeholder="Try: live music this weekend, free, Osborne Village…" aria-label="Search events">
+        <button class="btn night" type="submit">Search</button>
+      </form>
+      <div class="chips rv" id="chips">
+        <button class="chip on" type="button">All</button><button class="chip" type="button">Tonight</button><button class="chip" type="button">This weekend</button><button class="chip" type="button">Free</button><button class="chip" type="button">Live music</button><button class="chip" type="button">Food &amp; drink</button><button class="chip" type="button">Outdoors</button><button class="chip" type="button">Arts</button><button class="chip" type="button">Family</button><button class="chip" type="button">Sports</button>
+      </div>
+      <div class="egrid">
+        <article class="ev rv"><div class="ph a">🎶</div><span class="cat">Live music</span><div class="body"><div class="when">Fri · 8:00 pm · West End</div><h4>Local indie night</h4><p>Three Winnipeg bands, small room, cheap cover.</p></div></article>
+        <article class="ev rv d1"><div class="ph b">⛸️</div><span class="cat">Outdoors</span><div class="body"><div class="when">Sat · 6:30 pm · The Forks</div><h4>Skate the river trail</h4><p>Lights on, rentals open, hot chocolate after.</p></div></article>
+        <article class="ev rv d2"><div class="ph c">🥟</div><span class="cat">Food &amp; drink</span><div class="body"><div class="when">Sat · 11:00 am · St. Boniface</div><h4>Weekend pop-up market</h4><p>Perogies, pastries and local makers.</p></div></article>
+        <article class="ev rv d3"><div class="ph d">🎭</div><span class="cat">Arts</span><div class="body"><div class="when">Sun · 2:00 pm · Exchange</div><h4>Gallery afternoon</h4><p>Free admission day at a downtown gallery.</p></div></article>
+        <article class="ev rv locked"><div class="ph b">🎤</div><span class="cat">Comedy</span><div class="body"><div class="when">Thu · 9:00 pm · Osborne</div><h4>Open mic comedy</h4><p>Members see the venue, price and link.</p></div></article>
+        <article class="ev rv d1 locked"><div class="ph a">🏒</div><span class="cat">Sports</span><div class="body"><div class="when">Tue · 7:00 pm · Downtown</div><h4>Game night watch party</h4><p>Members see the venue, price and link.</p></div></article>
+        <article class="ev rv d2 locked"><div class="ph d">🎲</div><span class="cat">Games</span><div class="body"><div class="when">Wed · 7:00 pm · Corydon</div><h4>Board-game café night</h4><p>Members see the venue, price and link.</p></div></article>
+        <article class="ev rv d3 locked"><div class="ph c">🌭</div><span class="cat">Festival</span><div class="body"><div class="when">Sat · all day · Assiniboine Park</div><h4>Summer street fest</h4><p>Members see the venue, price and link.</p></div></article>
+      </div>
+      <div class="dir-note rv">
+        <span>These are sample listings. Members see the full, live directory — hundreds of events a month.</span>
+        <a class="btn gold" href="#pricing">Unlock the full directory</a>
+      </div>
+      <div class="stats">
+        <div class="stat rv"><b data-count="800">0</b><span>events listed every month</span></div>
+        <div class="stat rv d1"><b data-count="40">0</b><span>Winnipeg neighbourhoods covered</span></div>
+        <div class="stat rv d2"><b data-count="10">0</b><span>seats at every hangout, never more</span></div>
+        <div class="stat rv d3"><b data-count="1">0</b><span>email a week — the Thursday roundup</span></div>
       </div>
     </div>
   </section>
 
+  <!-- PRICING -->
+  <section id="pricing" class="pricing">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Membership</span>
+        <h2>Less than one skipped night out.</h2>
+        <p class="lead">Founding-member pricing while we grow. Your rate stays locked as long as you stay a Pal.</p>
+      </div>
+      <div class="plans">
+        <div class="plan rv">
+          <h3>Explorer</h3>
+          <div class="price">$7<small>/month</small></div>
+          <p style="margin:0;opacity:.8">For keeping tabs on the city.</p>
+          <ul>
+            <li>Full Winnipeg event directory</li>
+            <li>Filters, saved searches &amp; reminders</li>
+            <li>Thursday "this weekend" email</li>
+            <li>Cancel anytime</li>
+          </ul>
+          <a class="btn light" href="mailto:hello@pegpals.social?subject=Explorer%20membership">Start Explorer</a>
+        </div>
+        <div class="plan best rv d1">
+          <h3>Pal</h3>
+          <div class="price">$59<small>/year</small></div>
+          <p style="margin:0;opacity:.8">Directory + a seat at the table.</p>
+          <ul>
+            <li>Everything in Explorer</li>
+            <li>RSVP to small-group hangs (10 seats each)</li>
+            <li>Priority seats on movie &amp; restaurant nights</li>
+            <li>Members-only chat for each hangout</li>
+            <li>Bring-a-friend pass twice a year</li>
+          </ul>
+          <a class="btn night" href="mailto:hello@pegpals.social?subject=Pal%20membership">Become a Pal</a>
+        </div>
+      </div>
+      <p class="fine">Hangouts are free to attend with a Pal membership; you only pay for what you order, your ticket or your popcorn. New here? Your first hangout is on us — come once, decide after.</p>
+    </div>
+  </section>
+
+  <!-- MEETUPS -->
+  <section id="meetups">
+    <div class="wrap">
+      <div class="meet-grid">
+        <div class="rv">
+          <span class="eyebrow">Small-group hangs</span>
+          <h2 style="font-size:clamp(2rem,4.2vw,3rem);margin:12px 0 14px">Ten seats. Real conversations.</h2>
+          <p class="lead">Big meetups are where you stand at the edge of a room. Ours are the size of a dinner table. A host picks the spot, you tap RSVP, and ten people who also wanted to get out this week show up.</p>
+          <div class="steps">
+            <div class="step"><div class="n">1</div><div><b>Pick a hangout</b><span>Coffee on Corydon, pho in the West End, a Tuesday movie, a river walk. Two to five a week.</span></div></div>
+            <div class="step"><div class="n">2</div><div><b>Grab one of ten seats</b><span>When it's full, it's full. That's the point — nobody gets lost in the crowd.</span></div></div>
+            <div class="step"><div class="n">3</div><div><b>Show up — the host does the rest</b><span>Look for the Peg Pals card on the table. Introductions are handled, and the host makes sure nobody's left out.</span></div></div>
+            <div class="step"><div class="n">4</div><div><b>Keep the ones you click with</b><span>Each hangout has its own chat for a week after. Plan the next one yourselves, or just see each other at ours.</span></div></div>
+          </div>
+        </div>
+        <div class="meet-photo rv d1">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Winnipeg%2C%20MB%20(10865761884).jpg?width=1200" alt="A café on Main Street, Winnipeg" loading="lazy">
+          <div class="card">
+            <b>☕ Coffee &amp; crosswords — Osborne Village</b>
+            <span>Saturday 10:30 am · hosted by Sam</span>
+            <div class="seats" aria-label="7 of 10 seats taken"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hangs">
+        <div class="sec-head rv" style="margin-bottom:26px">
+          <span class="eyebrow">This week's hangs</span>
+          <h2 style="font-size:1.9rem">Pick a table.</h2>
+        </div>
+        <div class="hang-list">
+          <div class="hang rv" style="--w:70%"><div class="ico">☕</div><h4>Coffee &amp; crosswords</h4><p>Osborne Village · Sat 10:30 am</p><div class="bar"><i></i></div><small>3 seats left</small></div>
+          <div class="hang rv d1" style="--w:90%"><div class="ico">🍜</div><h4>Pho night</h4><p>West End · Wed 6:30 pm</p><div class="bar"><i></i></div><small>1 seat left</small></div>
+          <div class="hang rv d2" style="--w:40%"><div class="ico">🎬</div><h4>Cheap Tuesday movie</h4><p>Polo Park · Tue 7:00 pm</p><div class="bar"><i></i></div><small>6 seats left</small></div>
+          <div class="hang rv d3" style="--w:50%"><div class="ico">🌅</div><h4>Sunset river walk</h4><p>The Forks · Sun 7:30 pm</p><div class="bar"><i></i></div><small>5 seats left</small></div>
+        </div>
+        <p class="dir-note rv">Sample schedule — the live list and RSVP buttons open with a Pal membership. <a class="btn ghost" href="#pricing" style="color:var(--night)">Get a seat</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Our city</span>
+        <h2>Made for Winnipeg, by people who love it.</h2>
+      </div>
+      <div class="strip">
+        <figure class="rv"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Golden%20Boy%202012.jpg?width=900" alt="The Golden Boy on top of the Manitoba Legislative Building" loading="lazy"><figcaption>Golden Boy, Legislative grounds</figcaption></figure>
+        <figure class="rv d1"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Esplanade%20Riel%20Pedestrian%20Bridge%20and%20Winnipeg%20Skyline%20(35477287654).jpg?width=900" alt="Esplanade Riel bridge over the Red River" loading="lazy"><figcaption>Esplanade Riel, The Forks</figcaption></figure>
+        <figure class="rv d2"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Saint%20Boniface%20Cathedral%20at%20night%202.JPG?width=900" alt="Saint Boniface Cathedral at night" loading="lazy"><figcaption>St. Boniface Cathedral</figcaption></figure>
+        <figure class="rv d3"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pasqueflowers.jpg?width=900" alt="Prairie crocus, Manitoba's provincial flower" loading="lazy"><figcaption>Prairie crocus, our provincial flower</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" class="story">
+    <div class="wrap">
+      <img class="rv" src="https://commons.wikimedia.org/wiki/Special:FilePath/Last%20prairie%20sunset%20-%20(28530389800).jpg?width=1200" alt="Prairie sunset in Manitoba" loading="lazy">
+      <div class="rv d1">
+        <span class="eyebrow">Why Peg Pals</span>
+        <blockquote>"The Forks has been a meeting place for six thousand years. We just thought the city could use a few more tables."</blockquote>
+        <p class="lead" style="margin-top:18px">Peg Pals started with a simple frustration: Winnipeg is full of things to do, and full of people who'd love company doing them — and nothing connected the two. So we built the directory we wished existed, and started booking tables for ten.</p>
+        <div class="vals">
+          <div class="val"><i>1</i><div><b>Friends, not dating</b><span>It's a friendship group. We keep it that way, firmly.</span></div></div>
+          <div class="val"><i>2</i><div><b>Everyone's welcome</b><span>Newcomers, students, long-time Winnipeggers, every age and background.</span></div></div>
+          <div class="val"><i>3</i><div><b>Local first</b><span>We point you to independent venues and local organizers before anything else.</span></div></div>
+          <div class="val"><i>4</i><div><b>Treaty 1 territory</b><span>We gather on the homeland of the Métis Nation and the traditional lands of the Anishinaabe, Cree, Oji-Cree, Dakota and Dene peoples.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
   <section id="faq" class="faq">
     <div class="wrap">
-      <h2>Questions</h2>
-      <details open><summary>Does it cost anything?</summary><p>No. Peg Pals is free. You only pay for your own food, coffee or skate rental.</p></details>
-      <details><summary>I'm shy. Will I be okay?</summary><p>Yes. Every event has a host whose only job is to make sure you're included. Coffee nights are the easiest first step.</p></details>
-      <details><summary>What ages come?</summary><p>Mostly 20s to 40s, but everyone 18+ is welcome. Some events are specifically for newcomers to Canada.</p></details>
-      <details><summary>Can I suggest or host an event?</summary><p>Please do. Post the idea in the group chat and we'll put it on the calendar.</p></details>
-      <details><summary>Where do events happen?</summary><p>All over Winnipeg — Osborne Village, the Exchange District, Corydon, St. Boniface, The Forks. We try to pick places that are easy to reach by bus.</p></details>
+      <div class="sec-head rv">
+        <span class="eyebrow">Questions</span>
+        <h2>Good to know.</h2>
+      </div>
+      <div class="rv">
+        <details open><summary>Is the directory really every event?</summary><p>Everything public we can find — venues, festivals, community boards, pop-ups, sports, markets. If you spot something missing, send it and we add it the same day.</p></details>
+        <details><summary>What does a hangout cost?</summary><p>Attending is included with a Pal membership. You only pay for your own coffee, meal or ticket. Hosts never take a cut.</p></details>
+        <details><summary>I'm shy. Will I be okay?</summary><p>Yes. Ten people is small enough that nobody disappears, and the host's whole job is to make sure you're included. Coffee hangs are the easiest first step.</p></details>
+        <details><summary>Can I come alone?</summary><p>Most people do. That's exactly what the group is for.</p></details>
+        <details><summary>Who hosts?</summary><p>Peg Pals team members and trusted volunteer hosts who've been to plenty of hangouts themselves. Want to host one? Ask us.</p></details>
+        <details><summary>How do I cancel?</summary><p>Any time, in one message. Monthly memberships stop at the end of the period; yearly ones are refundable in the first 14 days.</p></details>
+      </div>
     </div>
   </section>
 
-  <section id="join">
-    <div class="wrap">
-      <div class="join">
-        <h2>Ready to meet some Pals?</h2>
-        <p>Join the group chat to see this week's plans and RSVP. New faces every single time.</p>
-        <a class="btn primary" href="mailto:hello@pegpals.social?subject=I%20want%20to%20join%20Peg%20Pals">Email hello@pegpals.social</a>
-        <p class="alt">Prefer Instagram? Message <a href="https://www.instagram.com/pegpals.social/">@pegpals.social</a></p>
+  <!-- CTA -->
+  <section class="cta" id="join">
+    <div class="box rv">
+      <div class="deco" aria-hidden="true"><span style="left:8%;width:14px;height:14px;animation-delay:0s"></span><span style="left:25%;width:8px;height:8px;animation-delay:2s"></span><span style="left:50%;width:18px;height:18px;animation-delay:4s"></span><span style="left:72%;width:10px;height:10px;animation-delay:1s"></span><span style="left:90%;width:14px;height:14px;animation-delay:3s"></span></div>
+      <h2>Your city's waiting. So is a seat.</h2>
+      <p>Join as a founding member and get the full directory, this week's hangouts and your first hangout free.</p>
+      <div class="btns">
+        <a class="btn light" href="mailto:hello@pegpals.social?subject=I%20want%20to%20be%20a%20Pal">Email hello@pegpals.social</a>
+        <a class="btn ghost" href="https://www.instagram.com/pegpals.social/">Follow @pegpals.social</a>
       </div>
     </div>
   </section>
@@ -228,10 +492,26 @@
 
 <footer>
   <div class="wrap">
-    <span>© <span id="y"></span> Peg Pals · Winnipeg, Manitoba · Treaty 1 territory</span>
-    <span><a href="mailto:hello@pegpals.social">hello@pegpals.social</a></span>
+    <div class="top">
+      <span>© <span id="y"></span> Peg Pals · Winnipeg, Manitoba · Treaty 1 territory</span>
+      <div class="links"><a href="#directory">Directory</a><a href="#meetups">Hangs</a><a href="#pricing">Membership</a><a href="mailto:hello@pegpals.social">Contact</a></div>
+    </div>
+    <div class="credits">Photos via Wikimedia Commons: Winnipeg skyline and Esplanade Riel by Ken Lund (CC BY-SA 2.0) · Esplanade Riel bridge by Tony Webster (CC BY-SA 2.0) · Albert Street by Interlaker (CC0) · Exchange District and Main Street cafés by Herb Neufeld (CC BY 2.0) · Golden Boy by ajbatac (CC BY 2.0) · St. Boniface Cathedral by Krazytea (CC BY-SA 4.0) · Prairie crocus by Retro Lenses (CC BY 4.0) · Prairie sunset by Murray Foubister (CC BY-SA 2.0).</div>
   </div>
 </footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  // reveal on scroll
+  const io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15});
+  document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+  // count-up stats
+  const co = new IntersectionObserver((es)=>{es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count,t0=performance.now();const tick=(t)=>{const p=Math.min(1,(t-t0)/1400),v=Math.round(end*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString()+(end>=100?'+':'');if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);co.unobserve(el);})},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+  // chips
+  document.querySelectorAll('#chips .chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('#chips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');}));
+  // close mobile nav on click
+  document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+</script>
 </body>
 </html>
