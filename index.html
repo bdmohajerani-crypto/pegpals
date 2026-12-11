@@ -702,7 +702,7 @@
   const svg=document.getElementById('wpg'),view=document.getElementById('view'),tip=document.getElementById('tip');
   // ---- pan & zoom
   const HOME={k:2,x:-722,y:-303};let T={...HOME};
-  const far=()=>{wrap.classList.toggle('far',T.k<2.6);wrap.classList.toggle('near',T.k>3.2);const inv=(1.15/Math.sqrt(T.k)).toFixed(3);document.querySelectorAll('#view .sc').forEach(g=>g.setAttribute('transform',`scale(${inv})`));};
+  const far=()=>{wrap.classList.toggle('far',T.k<2.6);wrap.classList.toggle('near',T.k>=3);const inv=(1.15/Math.sqrt(T.k)).toFixed(3);document.querySelectorAll('#view .sc').forEach(g=>g.setAttribute('transform',`scale(${inv})`));};
   const apply=()=>{view.setAttribute('transform',`translate(${T.x} ${T.y}) scale(${T.k})`);view.style.transition='';far();};
   const animTo=(t)=>{view.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)';T=t;view.setAttribute('transform',`translate(${T.x} ${T.y}) scale(${T.k})`);far();};
   const pt=(cx,cy)=>{const r=svg.getBoundingClientRect();return [(cx-r.left)*W/r.width,(cy-r.top)*H/r.height];};
