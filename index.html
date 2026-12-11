@@ -226,42 +226,83 @@
   .cta .deco span{position:absolute;border-radius:50%;background:#fff;animation:rise 9s linear infinite}
   @keyframes rise{from{transform:translateY(120%)}to{transform:translateY(-140%)}}
 
-  /* ===== cute map ===== */
+  /* ===== map ===== */
   .mapsec{background:#fff;border-top:1px solid var(--line)}
-  .maphead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+  .maphead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
   .maphead .sec-head{margin-bottom:0}
-  .dayfilter{display:flex;gap:8px;flex-wrap:wrap}
+  .mapbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .mapbar .search{margin:0;max-width:320px;padding:4px 4px 4px 14px}
+  .mapbar .search input{font-size:.92rem}
+  .dayfilter,.catfilter{display:flex;gap:6px;flex-wrap:wrap}
   .dayfilter .chip.on{background:var(--red);border-color:var(--red)}
-  .maplayout{display:grid;grid-template-columns:1.5fr .75fr;gap:18px}
-  .cutemap{border-radius:var(--r);border:1px solid var(--line);overflow:hidden;background:#fdf4e3;position:relative}
-  .cutemap svg{display:block;width:100%;height:auto;font-family:var(--sans)}
-  .cutemap .lbl{font-size:11px;font-weight:700;fill:#6b5f58;letter-spacing:.02em;pointer-events:none}
-  .cutemap .rlbl{font-size:10px;font-style:italic;fill:#3f86c2;pointer-events:none}
-  .cutemap .poi{cursor:default}
-  .cutemap .poi circle{fill:#fff;stroke:#eadfd3;stroke-width:1.5;filter:drop-shadow(0 2px 3px rgba(20,33,61,.15))}
-  .cutemap .poi text{font-size:15px;pointer-events:none}
-  .cutemap .evpin{cursor:pointer;transition:transform .2s}
-  .cutemap .evpin:hover,.cutemap .evpin.on{transform:translateY(-3px)}
-  .cutemap .evpin .bg{stroke:#fff;stroke-width:2;filter:drop-shadow(0 3px 4px rgba(20,33,61,.25))}
-  .cutemap .evpin .em{font-size:12px;pointer-events:none}
-  .cutemap .evpin .cnt{font-size:9px;font-weight:800;fill:#fff;pointer-events:none}
-  .cutemap .evpin.hid{display:none}
-  .flow{stroke-dasharray:6 10;animation:flow 6s linear infinite}
-  @keyframes flow{to{stroke-dashoffset:-96}}
-  .sun{animation:spin 40s linear infinite;transform-origin:center;transform-box:fill-box}
+  .catfilter .chip{padding:6px 11px;font-size:.82rem}
+  .maplayout{display:grid;grid-template-columns:1.55fr .7fr;gap:18px}
+  .mapwrap{position:relative;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;background:#fbf1dd;touch-action:none;user-select:none}
+  .mapwrap svg{display:block;width:100%;height:auto;font-family:var(--sans);cursor:grab}
+  .mapwrap svg.drag{cursor:grabbing}
+  .mapctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:3}
+  .mapctl button,.snowbtn{width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:800;font-size:1.05rem;cursor:pointer;box-shadow:0 4px 12px rgba(20,33,61,.1);transition:transform .15s}
+  .mapctl button:hover,.snowbtn:hover{transform:translateY(-2px)}
+  .snowbtn{position:absolute;left:12px;bottom:12px;z-index:3}
+  .snowbtn.on{background:var(--sky-2);border-color:var(--sky)}
+  .tip{position:absolute;z-index:4;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 14px 34px rgba(20,33,61,.18);max-width:260px;font-size:.85rem;line-height:1.4;opacity:0;transform:translate(-50%,-110%) scale(.96);transition:opacity .15s,transform .15s}
+  .tip.show{opacity:1;transform:translate(-50%,-110%) scale(1)}
+  .tip b{display:block;font-size:.95rem}
+  .tip .sub{color:var(--muted)}
+  .tip .cnt{display:inline-block;margin-top:4px;background:var(--cream);border-radius:999px;padding:2px 8px;font-weight:700;font-size:.75rem;color:var(--red)}
+  .lbl{font-size:10.5px;font-weight:700;fill:#6b5f58;pointer-events:none;paint-order:stroke;stroke:#fbf1dd;stroke-width:3px;stroke-linejoin:round}
+  .rlbl{font-size:10px;font-style:italic;font-weight:600;fill:#3f86c2;pointer-events:none;paint-order:stroke;stroke:#fbf1dd;stroke-width:3px}
+  .mapwrap.near .rdlbl{display:none}
+  .rdlbl{font-size:8px;font-weight:700;fill:#b9a38a;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+  .poi{cursor:pointer}
+  .poi circle.b{fill:#fff;stroke:#eadfd3;stroke-width:1.5;filter:drop-shadow(0 2px 3px rgba(20,33,61,.18));transition:transform .2s;transform-box:fill-box;transform-origin:center}
+  .poi:hover circle.b,.poi.on circle.b{transform:scale(1.18);stroke:var(--gold)}
+  .poi text.em{font-size:14px;pointer-events:none}
+  .mapwrap.far .poi.dt .lbl{display:none}
+  .mapwrap.far .poi.dt circle.b{r:8}
+  .mapwrap.far .poi.dt text.em{font-size:10px}
+  .poi .ring{fill:none;stroke:var(--gold);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+  .poi.on .ring{animation:ring 1.8s ease-out infinite}
+  @keyframes ring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.4)}}
+  .evpin{cursor:pointer}
+  .evpin .body{transition:transform .2s;transform-box:fill-box;transform-origin:50% 100%}
+  .evpin:hover .body,.evpin.on .body{transform:scale(1.22) translateY(-2px)}
+  .evpin .bg{stroke:#fff;stroke-width:1.6;filter:drop-shadow(0 3px 4px rgba(20,33,61,.25))}
+  .evpin .em{font-size:10px;pointer-events:none}
+  .evpin .cnt{font-size:7px;font-weight:800;fill:#fff;pointer-events:none}
+  .evpin .pulse{fill:none;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+  .evpin.on .pulse{animation:ring 1.6s ease-out infinite}
+  .evpin.hid{display:none}
+  .evpin.dim{opacity:.25}
+  .drop{animation:drop .6s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes drop{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+  .pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both;transform-box:fill-box;transform-origin:center}
+  @keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+  .draw{stroke-dasharray:4000;stroke-dashoffset:4000;animation:draw 2.6s ease-out forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .flow{stroke-dasharray:3 9;animation:flow 5s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-60}}
+  .sun{transform-box:fill-box;transform-origin:center;animation:spin 60s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .bob{animation:bobp 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-  @keyframes bobp{50%{transform:translateY(-3px)}}
-  .evlist{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:var(--r);padding:10px;background:var(--cream)}
-  .evlist h4{margin:6px 8px 10px;font-family:var(--serif);font-size:1.05rem}
-  .evitem{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:9px 10px;border-radius:14px;cursor:pointer;transition:background .2s}
-  .evitem:hover,.evitem.on{background:#fff;box-shadow:0 6px 18px rgba(20,33,61,.08)}
+  .cloud{animation:cloud 40s linear infinite}
+  .cloud.c2{animation-duration:55s;animation-delay:-20s}
+  @keyframes cloud{from{transform:translateX(-140px)}to{transform:translateX(1140px)}}
+  .snow{pointer-events:none}
+  .snow circle{animation:snow linear infinite}
+  @keyframes snow{from{transform:translateY(-20px)}to{transform:translateY(1020px)}}
+  .evlist{max-height:600px;overflow:auto;border:1px solid var(--line);border-radius:var(--r);padding:10px;background:var(--cream)}
+  .evlist h4{margin:6px 8px 10px;font-family:var(--serif);font-size:1.05rem;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .evlist h4 a{font-size:.78rem;font-weight:600;color:var(--red);text-decoration:none;font-family:var(--sans)}
+  .evitem{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:9px 10px;border-radius:14px;cursor:pointer;transition:background .2s,transform .2s}
+  .evitem:hover,.evitem.on{background:#fff;box-shadow:0 6px 18px rgba(20,33,61,.08);transform:translateX(2px)}
   .evitem .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:1rem}
   .evitem b{display:block;font-size:.92rem;line-height:1.3}
   .evitem span{display:block;font-size:.78rem;color:var(--muted)}
+  .evitem .go{font-size:.75rem;font-weight:700;color:var(--red)}
   .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:.82rem;color:var(--muted)}
   .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
   .mapnote{font-size:.82rem;color:var(--muted);margin-top:8px}
+  .empty{padding:30px 14px;text-align:center;color:var(--muted);font-size:.92rem}
   @media(max-width:860px){.maplayout{grid-template-columns:1fr}.evlist{max-height:340px}}
 
   footer{padding:40px 0 50px;color:var(--muted);font-size:.88rem}
@@ -323,19 +364,27 @@
       <div class="maphead">
         <div class="sec-head rv">
           <span class="eyebrow">This week · Dec 11–13, 2026</span>
-          <h2>Winnipeg, lovingly simplified.</h2>
-          <p class="lead">Our little map of the city: the rivers, the landmarks, and roughly where this week's events are. Tap a pin to see what's happening there.</p>
-        </div>
-        <div class="dayfilter rv" id="dayfilter">
-          <button class="chip on" data-day="all" type="button">All</button><button class="chip" data-day="fri" type="button">Fri 11</button><button class="chip" data-day="sat" type="button">Sat 12</button><button class="chip" data-day="sun" type="button">Sun 13</button><button class="chip" data-day="ongoing" type="button">Ongoing</button>
+          <h2>Winnipeg, on one little map.</h2>
+          <p class="lead">Real rivers and roads, drawn the cute way. Drag to pan, scroll or pinch to zoom, tap a landmark or a pin to see what's happening there.</p>
         </div>
       </div>
+      <div class="mapbar rv">
+        <form class="search" onsubmit="event.preventDefault()"><span aria-hidden="true">🔎</span><input id="mapq" type="text" placeholder="Search events or places…" aria-label="Search events"></form>
+        <div class="dayfilter" id="dayfilter">
+          <button class="chip on" data-day="all" type="button">All</button><button class="chip" data-day="fri" type="button">Fri 11</button><button class="chip" data-day="sat" type="button">Sat 12</button><button class="chip" data-day="sun" type="button">Sun 13</button><button class="chip" data-day="ongoing" type="button">Ongoing</button>
+        </div>
+        <div class="catfilter" id="catfilter"></div>
+      </div>
       <div class="maplayout rv">
-        <div class="cutemap" id="cutemap"></div>
+        <div class="mapwrap" id="mapwrap">
+          <div class="mapctl"><button id="zin" title="Zoom in" aria-label="Zoom in">+</button><button id="zout" title="Zoom out" aria-label="Zoom out">−</button><button id="zreset" title="Reset view" aria-label="Reset view">⌂</button><button id="zme" title="Find me" aria-label="Find me">◎</button></div>
+          <button class="snowbtn" id="snowbtn" title="Let it snow" aria-label="Toggle snow">❄️</button>
+          <div class="tip" id="tip"></div>
+        </div>
         <div class="evlist" id="evlist"></div>
       </div>
       <div class="legend" id="legend"></div>
-      <p class="mapnote"><span id="evcount"></span> Hand-drawn map, not to scale — positions are approximate. Listings compiled from public event calendars on Dec 11, 2026; check the venue before you go.</p>
+      <p class="mapnote"><span id="evcount"></span> Base map from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, simplified by hand. Listings compiled from public event calendars on Dec 11, 2026 — check the venue before you go.</p>
     </div>
   </section>
 
@@ -574,60 +623,134 @@
   // close mobile nav on click
   document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
 </script>
+<script src="map-data.js"></script>
 <script>
 (function(){
   const EV=[{"n":"Pancakes & Pajamas With Santa","w":"Sat Dec 12 · 8:00 am–2:00 pm","v":"Manitoba Children's Museum, 45 Forks Market Rd","p":"$20 + GST","c":"family","d":"sat","ll":[49.88756,-97.12822]},{"n":"Nutcracker Prince's Royal Tea Party","w":"Sun Dec 13 · 1:00–3:00 pm","v":"Dalnavert Museum, 61 Carlton St","p":"$10–12","c":"family","d":"sun","ll":[49.88599,-97.14183]},{"n":"A Very Merry Second Saturday","w":"Sat Dec 12 · 10:00 am–4:00 pm","v":"Dalnavert Museum, 61 Carlton St","p":"Free","c":"family","d":"sat","ll":[49.8858,-97.14098]},{"n":"Deck the Halls of Dalnavert: Victorian Christmas Tour","w":"Dec 3–31 · 12:30 & 2:30 pm","v":"Dalnavert Museum, 61 Carlton St","p":"$9.54–10.60","c":"arts","d":"ongoing","ll":[49.88552,-97.14238]},{"n":"Santa Photos","w":"Nov 13–Dec 24","v":"Kildonan Place, 1555 Regent Ave W","p":"$19.99–59.99","c":"family","d":"ongoing","ll":[49.89847,-97.06116]},{"n":"Santa Shops Local","w":"Dec 11–13 & 18–20","v":"Kildonan Place, 1555 Regent Ave W","p":"Free","c":"market","d":"ongoing","ll":[49.89828,-97.06031]},{"n":"Canad Inns Winter Wonderland","w":"Nov 27–Jan 2 · drive-through lights","v":"Red River Exhibition Park, 3977 Portage Ave","p":"$30 per vehicle","c":"outdoors","d":"ongoing","ll":[49.88864,-97.3314]},{"n":"The Magic of Christmas at Deer Meadow Farms","w":"Nov 27–Jan 3 · 6:00–10:00 pm","v":"Deer Meadow Farms, 21155 Springfield Rd","p":"$25–45","c":"outdoors","d":"ongoing","ll":[49.93818,-97.07042]},{"n":"Zoo Lights","w":"Nov 20–Jan 3","v":"Assiniboine Park Zoo, 2595 Roblin Blvd","p":"$13.50–18 + GST","c":"outdoors","d":"ongoing","ll":[49.86849,-97.24075]},{"n":"Thomas Dambo's TROLLS: Save the Humans","w":"Nov 14–Feb 13","v":"Assiniboine Park Zoo, 2595 Roblin Blvd","p":"With zoo admission","c":"arts","d":"ongoing","ll":[49.8683,-97.2399]},{"n":"Eaton's Fairytale Vignettes","w":"Nov 14–Jan 3","v":"Children's Museum, 45 Forks Market Rd","p":"With admission","c":"family","d":"ongoing","ll":[49.88737,-97.12737]},{"n":"Voyage of the Stars – Planetarium Show","w":"Sat Dec 12 & Sun Dec 13","v":"Manitoba Museum, 190 Rupert Ave","p":"Museum admission","c":"family","d":"sat","ll":[49.90006,-97.1363]},{"n":"Santa's Village","w":"Sat Dec 12 · 9:30 am, 11:30 am & 2:00 pm","v":"CCFM, 340 Provencher Blvd","p":"$8–12","c":"family","d":"sat","ll":[49.89351,-97.11403]},{"n":"Kids Nature Craft","w":"Sun Dec 13 · 12:30–3:30 pm","v":"FortWhyte Alive, 1961 McCreary Rd","p":"With admission","c":"family","d":"sun","ll":[49.81909,-97.22496]},{"n":"Tales from the Touch Museum","w":"Sat Dec 12 · 1:00–2:30 pm","v":"FortWhyte Alive, 1961 McCreary Rd","p":"With admission","c":"family","d":"sat","ll":[49.8189,-97.22411]},{"n":"Alive in the Woods","w":"Sat Dec 12 · 9:00 am–5:00 pm","v":"FortWhyte Alive, 1961 McCreary Rd","p":"With admission","c":"outdoors","d":"sat","ll":[49.81862,-97.22551]},{"n":"Christmas Gift Making: Bandsaw Boxes","w":"Sat Dec 12 · 9:00 am–4:00 pm","v":"FortWhyte Farms, 1961 McCreary Rd","p":"$140–150","c":"workshop","d":"sat","ll":[49.81959,-97.22546]},{"n":"Moonlit Melodies","w":"Fri Dec 11 · 7:00–9:00 pm","v":"Buffalo Crossing, FortWhyte Alive, 2505 McGillivray Blvd","p":"$17–20","c":"music","d":"fri","ll":[49.81644,-97.21829]},{"n":"JP Hoe Hoe Hoe Holiday Show","w":"Fri Dec 11 & Sat Dec 12 · 8:00 pm","v":"Burton Cummings Theatre, 364 Smith St","p":"$29.50–69.50","c":"music","d":"fri","ll":[49.89581,-97.14366]},{"n":"Jazz Winnipeg's Big Winter Warm-Up","w":"Fri Dec 11 · 7:30 pm","v":"Park Theatre, 698 Osborne St","p":"$35.71","c":"music","d":"fri","ll":[49.86226,-97.13165]},{"n":"The JP Hoe Hoe Hoe After Party","w":"Sat Dec 12 · 10:30 pm–3:00 am","v":"Park Theatre, 698 Osborne St","p":"$12.55 adv / $15 door","c":"music","d":"sat","ll":[49.86207,-97.1308]},{"n":"Heel Appeal Presents: LIMELIGHT","w":"Sun Dec 13 · 6:00 pm","v":"Park Theatre, 698 Osborne St","p":"$35.71","c":"arts","d":"sun","ll":[49.86179,-97.1322]},{"n":"WSO: How the Grinch Stole Christmas in Concert","w":"Sat Dec 12 · 7:30 pm & Sun Dec 13 · 2:00 pm","v":"Centennial Concert Hall, 555 Main St","p":"$27–92","c":"music","d":"sat","ll":[49.89941,-97.13704]},{"n":"Rockin' Elvis Christmas with Rory Allen","w":"Sun Dec 13 · 7:00 pm","v":"Club Regent Event Centre, 1425 Regent Ave W","p":"From $30","c":"music","d":"sun","ll":[49.89662,-97.04518]},{"n":"Christmas with The Phil: Star of Wonder","w":"Sun Dec 13 · 3:00 & 7:00 pm","v":"Crescent Fort Rouge United Church, 525 Wardlaw Ave","p":"See website","c":"music","d":"sun","ll":[49.8752,-97.14924]},{"n":"The Stray Horns: Ella's Swingin' Christmas","w":"Sun Dec 13 · 8:00 pm","v":"Fort Garry Hotel, 222 Broadway","p":"$21.93","c":"music","d":"sun","ll":[49.88795,-97.13689]},{"n":"MyrrHvana's Greatest Hits: Bicycle Face Christmas","w":"Fri Dec 11 · 8:00–11:00 pm","v":"West End Cultural Centre, 586 Ellice Ave","p":"$25–30","c":"music","d":"fri","ll":[49.89262,-97.15851]},{"n":"Seussical","w":"Dec 4–23","v":"Manitoba Theatre for Young People, 2 Forks Market Rd","p":"$26–36","c":"arts","d":"ongoing","ll":[49.88824,-97.1308]},{"n":"Anne of Green Gables: The Musical","w":"Nov 25–Dec 20","v":"John Hirsch Mainstage, 174 Market Ave","p":"$30–102","c":"arts","d":"ongoing","ll":[49.89851,-97.13677]},{"n":"Once Upon an African Christmas","w":"Sat Dec 12 · 6:00–9:00 pm","v":"St. Boniface Cathedral Parish Ballroom, 180 Ave de la Cathédrale","p":"$30","c":"music","d":"sat","ll":[49.88932,-97.12171]},{"n":"The Jury Experience: The Killer AI","w":"Sat Dec 12","v":"Winnipeg Art Gallery, 300 Memorial Blvd","p":"From $32.40","c":"arts","d":"sat","ll":[49.88944,-97.15053]},{"n":"Cannes Lions Festival of Creativity (screening)","w":"Fri Dec 11 · 7:00 pm","v":"WAG-Qaumajuq, 300 Memorial Blvd","p":"$17","c":"arts","d":"fri","ll":[49.88925,-97.14968]},{"n":"Canada Life Free Sundays","w":"Sun Dec 13 · 11:00 am–5:00 pm","v":"WAG-Qaumajuq, 300 Memorial Blvd","p":"Free","c":"arts","d":"sun","ll":[49.88897,-97.15108]},{"n":"Staycation: The Art of Being Here (last day)","w":"Until Sun Dec 13","v":"WAG-Qaumajuq, 300 Memorial Blvd","p":"Admission; free Dec 13","c":"arts","d":"ongoing","ll":[49.88994,-97.15103]},{"n":"The History of the Jewish People… In 54 Minutes!","w":"Dec 9–13 · Sat 8:00 pm, Sun 3:00 pm","v":"Berney Theatre, 123 Doncaster St","p":"See website","c":"arts","d":"sat","ll":[49.87128,-97.20955]},{"n":"Manitoba Moose vs. Iowa Wild","w":"Sat Dec 12 & Sun Dec 13 · 2:00 pm","v":"Canada Life Centre, 300 Portage Ave","p":"$27–45","c":"sports","d":"sat","ll":[49.89259,-97.14374]},{"n":"Borealis Beading Circle","w":"Sun Dec 13 · 1:00–4:00 pm","v":"Explore Indigenous, The Forks Market","p":"Free","c":"workshop","d":"sun","ll":[49.88704,-97.13131]},{"n":"Gold Relief Workshop","w":"Sat Dec 12 · 3:30–5:30 pm","v":"Cartizan Studio, 115-25 Forks Market Rd","p":"$45","c":"workshop","d":"sat","ll":[49.88718,-97.12983]},{"n":"Metallic Ornament Watercolour Workshop","w":"Sat Dec 12","v":"Cartizan Studio, 115-25 Forks Market Rd","p":"From $45","c":"workshop","d":"sat","ll":[49.88699,-97.12898]},{"n":"Ukrainian Cross Stitch Embroidery Workshop (Folklorama 365)","w":"Sat Dec 12 · 9:30 am–12:30 pm","v":"The Leaf, 145 The Leaf Way","p":"$60 + GST","c":"workshop","d":"sat","ll":[49.86971,-97.22422]},{"n":"Watt a Season!","w":"Tue–Sat until Jan 9","v":"Manitoba Electrical Museum, 680 Harrow St","p":"Free–$7","c":"family","d":"ongoing","ll":[49.85593,-97.15512]},{"n":"Christmas Cargo","w":"Until Dec 14","v":"Royal Aviation Museum of Western Canada, 2088 Wellington Ave","p":"Regular admission","c":"family","d":"ongoing","ll":[49.90131,-97.22523]},{"n":"Burlesque in the Basement: Holiday Showcase","w":"Sat Dec 12","v":"The Basement, 3740 Portage Ave","p":"See website","c":"arts","d":"sat","ll":[49.88109,-97.31772]},{"n":"Matt O'Brien (comedy)","w":"Dec 8–12","v":"Rumor's Comedy Club, 2025 Corydon Ave","p":"See website","c":"comedy","d":"ongoing","ll":[49.86728,-97.21184]},{"n":"Grandpa's Home Alone (dinner theatre)","w":"Until Jan 10","v":"Destination Dinner Stage, 1824 Pembina Hwy","p":"$79.05","c":"arts","d":"ongoing","ll":[49.82412,-97.15167]}];
   const CAT={music:["#c1452c","🎶"],family:["#f4b63f","🎈"],arts:["#7c6bd0","🎭"],outdoors:["#2a9d8f","🌲"],workshop:["#e76f51","✂️"],sports:["#1d4ed8","🏒"],market:["#b5838d","🛍️"],comedy:["#ff8c42","🎤"]};
-  // Schematic (not-to-scale) layout, 1000 x 720. Downtown is enlarged on purpose.
-  const W=1000,H=720;
-  const POI=[["🏛️","Legislature & Golden Boy",470,430],["🍴","The Forks",560,385],["⛪","St. Boniface",650,405],["🏒","Canada Life Centre",470,300],["🧱","Exchange District",530,225],["☕","Osborne Village",450,510],["🎨","WAG-Qaumajuq",415,365],["🦓","Assiniboine Park & Zoo",140,440],["🦬","FortWhyte Alive",170,620],["🛍️","Polo Park",260,320],["✈️","Airport",200,150],["🎓","U of Manitoba",540,665],["🛒","Kildonan Place",860,330],["🌳","Kildonan Park",600,85],["🍕","Corydon",320,560],["🚂","Transcona",930,230],["🏟️","IG Field",610,600],["🎡","Red River Ex",60,250]];
-  const VEN=[["45 Forks Market",592,352],["2 Forks Market",520,372],["25 Forks Market",605,415],["The Forks Market",598,458],["61 Carlton",560,500],["1555 Regent",862,334],["3977 Portage",62,254],["21155 Springfield",840,110],["2595 Roblin",142,442],["190 Rupert",585,235],["340 Provencher",705,340],["1961 McCreary",172,622],["2505 McGillivray",258,682],["364 Smith",440,250],["698 Osborne",438,602],["555 Main",632,272],["1425 Regent",928,402],["525 Wardlaw",515,578],["222 Broadway",558,414],["586 Ellice",380,295],["174 Market",565,195],["180 Ave de la",652,407],["300 Memorial",417,367],["123 Doncaster",300,480],["300 Portage",472,302],["145 The Leaf",170,385],["680 Harrow",400,610],["2088 Wellington",232,185],["3740 Portage",125,288],["2025 Corydon",282,552],["1824 Pembina",470,650]];
-  const where=e=>{const v=VEN.find(x=>e.v.includes(x[0]));return v?[v[1],v[2]]:[500,400];};
-  const groups={};EV.forEach(e=>{const [x,y]=where(e);const k=x+","+y;const g=groups[k]||(groups[k]={x,y,items:[],v:e.v.split(",")[0]});g.items.push(e);});
-  const pth=pts=>"M"+pts.map(p=>p.join(",")).join(" L");
-  const red=[[600,720],[585,660],[600,600],[575,540],[560,470],[560,385],[575,330],[575,260],[590,180],[575,110],[585,40],[580,0]];
-  const assin=[[0,330],[60,345],[120,335],[180,345],[240,335],[300,350],[360,345],[420,355],[480,365],[560,385]];
-  const seine=[[700,720],[690,620],[700,520],[690,450],[670,430]];
-  let svg=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cute map of Winnipeg">
-  <defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#eadfd3"/></pattern></defs>
-  <rect width="${W}" height="${H}" fill="#fdf4e3"/><rect width="${W}" height="${H}" fill="url(#dots)"/>
-  <ellipse cx="500" cy="380" rx="470" ry="320" fill="none" stroke="#eadfd3" stroke-width="10" stroke-dasharray="2 14" stroke-linecap="round"/>
-  <ellipse cx="140" cy="440" rx="62" ry="40" fill="#d8efe3"/><ellipse cx="170" cy="620" rx="58" ry="38" fill="#d8efe3"/><ellipse cx="600" cy="85" rx="44" ry="30" fill="#d8efe3"/><ellipse cx="560" cy="385" rx="40" ry="26" fill="#e3f0dc"/>
-  <g stroke="#f3e4cc" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="${pth([[0,320],[260,318],[470,300],[640,290],[1000,285]])}" stroke-width="8"/>
-    <path d="${pth([[560,720],[540,660],[470,560],[450,510],[470,430],[470,300],[560,180],[600,85],[600,0]])}" stroke-width="7"/>
-    <path d="${pth([[640,290],[760,320],[860,330],[1000,335]])}" stroke-width="7"/>
-    <path d="${pth([[200,150],[330,240],[470,300]])}" stroke-width="6"/>
-    <path d="${pth([[650,405],[760,420],[930,230]])}" stroke-width="6"/>
-  </g>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="${pth(seine)}" stroke="#bfe0ff" stroke-width="9"/>
-    <path d="${pth(assin)}" stroke="#bfe0ff" stroke-width="24"/><path d="${pth(assin)}" stroke="#8cc8ff" stroke-width="15"/><path class="flow" d="${pth(assin)}" stroke="#fff" stroke-width="2" opacity=".8"/>
-    <path d="${pth(red)}" stroke="#bfe0ff" stroke-width="30"/><path d="${pth(red)}" stroke="#8cc8ff" stroke-width="19"/><path class="flow" d="${pth(red)}" stroke="#fff" stroke-width="2" opacity=".8"/>
-  </g>
-  <text class="rlbl" x="60" y="320">Assiniboine River</text><text class="rlbl" x="600" y="150">Red River</text><text class="rlbl" x="708" y="560">Seine</text>
-  <g class="sun" transform="translate(${W-70} 62)"><circle r="22" fill="#ffd166"/>${[0,45,90,135,180,225,270,315].map(a=>`<line x1="0" y1="-30" x2="0" y2="-38" stroke="#ffd166" stroke-width="4" stroke-linecap="round" transform="rotate(${a})"/>`).join("")}</g>
-  <text x="${W-70}" y="112" text-anchor="middle" class="lbl">Winnipeg, MB</text>
-  <g transform="translate(50 60)"><circle r="20" fill="#fff" stroke="#eadfd3"/><path d="M0 -14 L5 4 L0 0 L-5 4Z" fill="#c1452c"/><text y="-26" text-anchor="middle" class="lbl">N</text></g>`;
-  POI.forEach(([em,name,x,y],i)=>{svg+=`<g class="poi bob" style="animation-delay:${(i%7)*.4}s"><circle cx="${x}" cy="${y}" r="16"/><text x="${x}" y="${y+6}" text-anchor="middle">${em}</text><text class="lbl" x="${x}" y="${y+32}" text-anchor="middle">${name}</text></g>`;});
-  Object.entries(groups).forEach(([k,g])=>{const [col,em]=CAT[g.items[0].c];svg+=`<g class="evpin" data-k="${k}" transform="translate(${g.x} ${g.y-24})"><title>${g.v}: ${g.items.length} event${g.items.length>1?"s":""}</title><path class="bg" d="M0 24 C-9 13 -13 8 -13 0 A13 13 0 1 1 13 0 C13 8 9 13 0 24Z" fill="${col}"/><text class="em" x="0" y="4" text-anchor="middle">${em}</text>${g.items.length>1?`<circle cx="11" cy="-10" r="8" fill="#14213d" stroke="#fff" stroke-width="2"/><text class="cnt" x="11" y="-7" text-anchor="middle">${g.items.length}</text>`:""}</g>`;});
-  svg+="</svg>";
-  document.getElementById('cutemap').innerHTML=svg;
-  const list=document.getElementById('evlist');let day='all',sel=null;
-  const vis=e=>day==='all'||e.d===day||(day!=='ongoing'&&e.d==='ongoing');
+  const POI=[
+    ["🏛️","Legislature & Golden Boy",49.8844,-97.1470,"The Golden Boy stands 77 m up, facing north. Free tours in summer."],
+    ["🍴","The Forks",49.8870,-97.1310,"Where the Red and Assiniboine meet. Market, skating trail, patios."],
+    ["⛪","St. Boniface Cathedral",49.8893,-97.1222,"Louis Riel's resting place, across the Esplanade Riel footbridge."],
+    ["🏒","Canada Life Centre",49.8927,-97.1437,"Home of the Jets and the Moose. Concerts too."],
+    ["🧱","Exchange District",49.8985,-97.1380,"Heritage warehouses, galleries, cafés, the best brick in Canada."],
+    ["☕","Osborne Village",49.8740,-97.1440,"Coffee, vintage, late-night snacks. Our favourite coffee-hang zone."],
+    ["🎨","WAG-Qaumajuq",49.8893,-97.1520,"The world's largest public Inuit art collection. Free Sundays."],
+    ["🦓","Assiniboine Park & Zoo",49.8690,-97.2410,"Polar bears, The Leaf, Zoo Lights in winter."],
+    ["🦬","FortWhyte Alive",49.8190,-97.2250,"Bison herd, lakes, trails and a great Sunday walk."],
+    ["🛍️","Polo Park",49.8860,-97.2040,"Biggest mall in the province, cheap Tuesday movies nearby."],
+    ["✈️","Airport (YWG)",49.9100,-97.2390,"Richardson International. Say bye to your new friends here."],
+    ["🎓","University of Manitoba",49.8100,-97.1350,"Fort Garry campus on the river bend."],
+    ["🛒","Kildonan Place",49.8985,-97.0612,"East-side mall and Santa's December hideout."],
+    ["🌳","Kildonan Park",49.9400,-97.1100,"Rainbow Stage, Witch's Hut, big old trees."],
+    ["🍕","Corydon Avenue",49.8680,-97.1700,"Little Italy: gelato, patios and comedy at Rumor's."],
+    ["🏟️","Princess Auto Stadium",49.8078,-97.1430,"Blue Bombers. Loud. Cold. Wonderful."],
+    ["🎡","Red River Ex",49.8886,-97.3314,"Fairgrounds out west, winter light drive-through."],
+    ["🚂","Transcona",49.8960,-97.0000,"Railway town turned friendly east-end neighbourhood."],
+    ["⛸️","River Trail",49.8800,-97.1350,"The world's longest naturally frozen skating trail (when it freezes)."],
+    ["🔬","Manitoba Museum",49.9000,-97.1363,"Nonsuch ship, planetarium, dinosaurs."]
+  ];
+  const X=lon=>(lon+97.40)*2272.7, Y=lat=>(50.00-lat)*3524.7;
+  const M=window.PEG_MAP||{rivers:{},roads:{}};
+  const W=1000,H=987;
+  // merge road fragments into longer polylines
+  function merge(segs){const polys=segs.map(s=>s.split(" ").map(p=>p.split(",").map(Number)));const out=[];const used=new Array(polys.length).fill(false);const same=(a,b)=>Math.abs(a[0]-b[0])<=1&&Math.abs(a[1]-b[1])<=1;for(let i=0;i<polys.length;i++){if(used[i])continue;used[i]=true;let line=polys[i].slice();let grew=true;while(grew){grew=false;for(let j=0;j<polys.length;j++){if(used[j])continue;const p=polys[j];if(same(line[line.length-1],p[0])){line=line.concat(p.slice(1));used[j]=true;grew=true;}else if(same(line[line.length-1],p[p.length-1])){line=line.concat(p.slice(0,-1).reverse());used[j]=true;grew=true;}else if(same(line[0],p[p.length-1])){line=p.slice(0,-1).concat(line);used[j]=true;grew=true;}else if(same(line[0],p[0])){line=p.slice(1).reverse().concat(line);used[j]=true;grew=true;}}}out.push(line);}return out;}
+  const d=pts=>"M"+pts.map(p=>p.join(" ")).join(" L ");
+  const wrap=document.getElementById('mapwrap');
+  // ---- build SVG
+  let s=`<svg id="wpg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of Winnipeg with this week's events">
+  <defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#eadfd3"/></pattern>
+  <clipPath id="clip"><rect width="${W}" height="${H}"/></clipPath></defs>
+  <rect width="${W}" height="${H}" fill="#fbf1dd"/><rect width="${W}" height="${H}" fill="url(#dots)"/>
+  <g class="cloud"><ellipse cx="0" cy="90" rx="46" ry="16" fill="#fff" opacity=".7"/><ellipse cx="30" cy="80" rx="30" ry="14" fill="#fff" opacity=".7"/></g>
+  <g class="cloud c2"><ellipse cx="0" cy="880" rx="52" ry="18" fill="#fff" opacity=".6"/><ellipse cx="34" cy="870" rx="28" ry="12" fill="#fff" opacity=".6"/></g>
+  <g id="view"><g clip-path="url(#clip)">`;
+  // parks (approximate blobs)
+  [[X(-97.241),Y(49.869),46,30],[X(-97.225),Y(49.819),40,28],[X(-97.11),Y(49.94),26,18],[X(-97.131),Y(49.887),16,11]].forEach(([x,y,rx,ry])=>{s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rx}" ry="${ry}" fill="#d8efe3"/>`;});
+  // roads
+  const ROAD_STYLE={"Perimeter Highway":["#efe0c6",5,"6 6"],"Portage Avenue":["#f0dfc3",4,""],"Main Street":["#f0dfc3",4,""],"Pembina Highway":["#f0dfc3",3.5,""],"Broadway":["#f0dfc3",3,""],"Fermor Avenue":["#f2e5cf",3,""],"Saint Mary's Road":["#f2e5cf",3,""],"Saint Anne's Road":["#f2e5cf",2.5,""],"Queen Elizabeth Way":["#f2e5cf",3,""],"Lord Selkirk Highway":["#f2e5cf",3,""]};
+  const merged={};
+  Object.entries(M.roads).forEach(([n,segs])=>{const [col,w,dash]=ROAD_STYLE[n]||["#f2e5cf",2.5,""];merged[n]=merge(segs);merged[n].forEach(p=>{s+=`<path d="${d(p)}" fill="none" stroke="${col}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:""} stroke-linecap="round" stroke-linejoin="round"/>`;});});
+  // road labels (placed on longest merged piece midpoints)
+  const RL={"Portage Avenue":[380,420],"Main Street":[628,330],"Pembina Highway":[575,700],"Perimeter Highway":[190,600],"Fermor Avenue":[760,498],"Saint Mary's Road":[668,470]};
+  Object.entries(RL).forEach(([n,[x,y]])=>{s+=`<text class="rdlbl" x="${x}" y="${y}" text-anchor="middle">${n}</text>`;});
+  // rivers
+  const RIV=[["Assiniboine River","#bfe0ff","#8cc8ff",14,9],["Seine River","#cfe8ff","#a6d4ff",6,3.5],["Red River","#bfe0ff","#8cc8ff",20,13]];
+  RIV.forEach(([n,c1,c2,w1,w2])=>{(M.rivers[n]||[]).concat(n==="Seine River"?(M.rivers["Rivière Seine River"]||[]):[]).forEach(seg=>{const p=seg.split(" ").map(q=>q.split(",").map(Number));const dd=d(p);s+=`<path d="${dd}" fill="none" stroke="${c1}" stroke-width="${w1}" stroke-linecap="round" stroke-linejoin="round"/><path class="draw" d="${dd}" fill="none" stroke="${c2}" stroke-width="${w2}" stroke-linecap="round" stroke-linejoin="round"/>${w2>5?`<path class="flow" d="${dd}" fill="none" stroke="#fff" stroke-width="1.4" opacity=".7"/>`:""}`;});});
+  s+=`<text class="rlbl" x="${X(-97.30)}" y="${Y(49.868)-12}">Assiniboine River</text><text class="rlbl" x="${X(-97.128)}" y="${Y(49.958)}">Red River</text><text class="rlbl" x="${X(-97.10)}" y="${Y(49.84)}">Seine</text>`;
+  // skater on the river trail (animated along a Red River piece near the Forks)
+  const trail=d([[X(-97.1285),Y(49.8800)],[X(-97.1300),Y(49.8835)],[X(-97.1310),Y(49.8870)],[X(-97.1290),Y(49.8900)],[X(-97.1310),Y(49.8870)],[X(-97.1300),Y(49.8835)],[X(-97.1285),Y(49.8800)]]);
+  s+=`<g><text font-size="11" text-anchor="middle" dominant-baseline="middle">⛸️<animateMotion dur="14s" repeatCount="indefinite" path="${trail}"/></text></g>`;
+  // bus along Portage Avenue
+  const portage=(merged["Portage Avenue"]||[]).sort((a,b)=>b.length-a.length)[0];
+  if(portage){const pd=d(portage);s+=`<g><text font-size="11" text-anchor="middle" dominant-baseline="middle">🚌<animateMotion dur="40s" repeatCount="indefinite" path="${pd}"/></text></g>`;}
+  s+=`</g>`; // clip
+  // POIs
+  const DT=/Legislature|Forks|St\. Boniface|Canada Life|Exchange|Osborne|WAG|River Trail|Manitoba Museum|Princess Auto/;
+  POI.forEach(([em,name,lat,lon,desc],i)=>{const x=X(lon).toFixed(1),y=Y(lat).toFixed(1);s+=`<g class="poi${DT.test(name)?' dt':''}" data-i="${i}" transform="translate(${x} ${y})"><g class="sc"><g class="pop" style="animation-delay:${.4+i*.06}s"><circle class="ring" r="13"/><circle class="b" r="11"/><text class="em" y="5" text-anchor="middle">${em}</text><text class="lbl" y="24" text-anchor="middle">${name}</text></g></g></g>`;});
+  // event pins grouped by venue
+  const groups={};EV.forEach(e=>{const k=e.ll[0].toFixed(3)+","+e.ll[1].toFixed(3);const g=groups[k]||(groups[k]={x:X(e.ll[1]),y:Y(e.ll[0]),items:[],v:e.v.split(",")[0]});g.items.push(e);});
+  // de-overlap pins that share a venue cluster: small spiral offsets
+  const keys=Object.keys(groups);keys.forEach((k,i)=>{const g=groups[k];for(let j=0;j<i;j++){const h=groups[keys[j]];if(Math.hypot(g.x-h.x,g.y-h.y)<9){g.x+=7;g.y-=5;}}});
+  Object.entries(groups).forEach(([k,g],i)=>{const [col,em]=CAT[g.items[0].c];s+=`<g class="evpin" data-k="${k}" transform="translate(${g.x.toFixed(1)} ${g.y.toFixed(1)})"><g class="sc"><g class="drop" style="animation-delay:${1+i*.05}s"><g class="body"><circle class="pulse" r="9" stroke="${col}"/><path class="bg" d="M0 0 C-7 -8 -9 -11 -9 -15 A9 9 0 1 1 9 -15 C9 -11 7 -8 0 0Z" fill="${col}"/><text class="em" x="0" y="-12" text-anchor="middle">${em}</text>${g.items.length>1?`<circle cx="8" cy="-22" r="5.5" fill="#14213d" stroke="#fff" stroke-width="1.2"/><text class="cnt" x="8" y="-19.6" text-anchor="middle">${g.items.length}</text>`:""}</g></g></g></g>`;});
+  s+=`<g id="me"></g></g>`; // view
+  s+=`<g class="sun" transform="translate(${W-60} 60)"><circle r="18" fill="#ffd166"/>${[0,45,90,135,180,225,270,315].map(a=>`<line x1="0" y1="-25" x2="0" y2="-31" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round" transform="rotate(${a})"/>`).join("")}</g>
+  <g transform="translate(44 52)"><circle r="18" fill="#fff" stroke="#eadfd3"/><path d="M0 -12 L4.5 4 L0 0 L-4.5 4Z" fill="#c1452c"/><text y="-23" text-anchor="middle" class="lbl">N</text></g>
+  <g id="snow" class="snow" style="display:none">${Array.from({length:70},(_,i)=>`<circle cx="${(i*137)%W}" cy="0" r="${1.5+(i%3)}" fill="#fff" opacity=".85" style="animation-duration:${9+(i%7)*1.3}s;animation-delay:-${(i*1.7)%12}s"/>`).join("")}</g>
+  </svg>`;
+  wrap.insertAdjacentHTML('afterbegin',s);
+  const svg=document.getElementById('wpg'),view=document.getElementById('view'),tip=document.getElementById('tip');
+  // ---- pan & zoom
+  const HOME={k:2,x:-722,y:-303};let T={...HOME};
+  const far=()=>{wrap.classList.toggle('far',T.k<2.6);wrap.classList.toggle('near',T.k>3.2);const inv=(1.15/Math.sqrt(T.k)).toFixed(3);document.querySelectorAll('#view .sc').forEach(g=>g.setAttribute('transform',`scale(${inv})`));};
+  const apply=()=>{view.setAttribute('transform',`translate(${T.x} ${T.y}) scale(${T.k})`);view.style.transition='';far();};
+  const animTo=(t)=>{view.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)';T=t;view.setAttribute('transform',`translate(${T.x} ${T.y}) scale(${T.k})`);far();};
+  const pt=(cx,cy)=>{const r=svg.getBoundingClientRect();return [(cx-r.left)*W/r.width,(cy-r.top)*H/r.height];};
+  const zoomAt=(f,px,py)=>{const k=Math.max(.9,Math.min(7,T.k*f));const r=k/T.k;T={k,x:px-(px-T.x)*r,y:py-(py-T.y)*r};apply();};
+  svg.addEventListener('wheel',e=>{e.preventDefault();const [px,py]=pt(e.clientX,e.clientY);zoomAt(e.deltaY<0?1.15:1/1.15,px,py);},{passive:false});
+  let drag=null;svg.addEventListener('pointerdown',e=>{if(e.target.closest('.poi,.evpin'))return;drag={x:e.clientX,y:e.clientY,tx:T.x,ty:T.y};svg.setPointerCapture(e.pointerId);svg.classList.add('drag');});
+  svg.addEventListener('pointermove',e=>{if(!drag)return;const r=svg.getBoundingClientRect();const sx=W/r.width;T.x=drag.tx+(e.clientX-drag.x)*sx;T.y=drag.ty+(e.clientY-drag.y)*sx;apply();});
+  const endDrag=()=>{drag=null;svg.classList.remove('drag');};svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);
+  let pinch=null;svg.addEventListener('touchstart',e=>{if(e.touches.length===2){pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}},{passive:true});
+  svg.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinch){const dnow=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);const [px,py]=pt((e.touches[0].clientX+e.touches[1].clientX)/2,(e.touches[0].clientY+e.touches[1].clientY)/2);zoomAt(dnow/pinch,px,py);pinch=dnow;}},{passive:true});
+  svg.addEventListener('touchend',()=>{pinch=null;});
+  document.getElementById('zin').onclick=()=>zoomAt(1.4,W/2,H/2);
+  document.getElementById('zout').onclick=()=>zoomAt(1/1.4,W/2,H/2);
+  document.getElementById('zreset').onclick=()=>{sel=null;selPoi=null;animTo({...HOME});render();};
+  const focus=(x,y,k)=>animTo({k,x:W/2-x*k,y:H/2-y*k});
+  document.getElementById('zme').onclick=()=>{if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(p=>{const x=X(p.coords.longitude),y=Y(p.coords.latitude);document.getElementById('me').innerHTML=`<circle cx="${x}" cy="${y}" r="14" fill="#5aa9e6" opacity=".25"><animate attributeName="r" values="8;18;8" dur="2s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${y}" r="5" fill="#5aa9e6" stroke="#fff" stroke-width="2"/>`;focus(x,y,3.2);},()=>{});};
+  // ---- tooltip
+  const showTip=(html,cx,cy)=>{const r=wrap.getBoundingClientRect();tip.innerHTML=html;tip.style.left=(cx-r.left)+'px';tip.style.top=(cy-r.top-6)+'px';tip.classList.add('show');};
+  const hideTip=()=>tip.classList.remove('show');
+  // ---- state
+  const list=document.getElementById('evlist');let day='all',cat=null,q='',sel=null,selPoi=null;
+  const vis=e=>(day==='all'||e.d===day||(day!=='ongoing'&&e.d==='ongoing'))&&(!cat||e.c===cat)&&(!q||(e.n+" "+e.v).toLowerCase().includes(q));
   function render(){
     list.innerHTML='';
     let rows=EV.filter(vis);
-    document.querySelectorAll('.evpin').forEach(p=>{const g=groups[p.dataset.k];p.classList.toggle('hid',!g.items.some(vis));p.classList.toggle('on',p.dataset.k===sel);});
-    if(sel){const g=groups[sel];rows=g.items.filter(vis);list.innerHTML=`<h4>📍 ${g.v} <a href="#map" style="font-size:.8rem;font-weight:600;color:var(--red);text-decoration:none" id="clearsel">· show all</a></h4>`;}
-    rows.forEach(e=>{const [col,em]=CAT[e.c];const [x,y]=where(e);const li=document.createElement('div');li.className='evitem';li.innerHTML=`<div class="dot" style="background:${col}22">${em}</div><div><b>${e.n}</b><span>${e.w}</span><span>${e.v} · ${e.p}</span></div>`;li.onclick=()=>{sel=x+","+y;render();};list.appendChild(li);});
-    document.getElementById('evcount').textContent=rows.length+' events'+(sel?' at this spot.':' shown.');
-    const cs=document.getElementById('clearsel');if(cs)cs.onclick=ev=>{ev.preventDefault();sel=null;render();};
+    document.querySelectorAll('.evpin').forEach(p=>{const g=groups[p.dataset.k];const any=g.items.some(vis);p.classList.toggle('hid',!any);p.classList.toggle('on',p.dataset.k===sel);p.classList.toggle('dim',!!sel&&p.dataset.k!==sel);});
+    document.querySelectorAll('.poi').forEach(p=>p.classList.toggle('on',+p.dataset.i===selPoi));
+    let head='';
+    if(sel){const g=groups[sel];rows=g.items.filter(vis);head=`📍 ${g.v}`;}
+    else if(selPoi!==null){const P=POI[selPoi];const x=X(P[3]),y=Y(P[2]);rows=rows.filter(e=>Math.hypot(X(e.ll[1])-x,Y(e.ll[0])-y)<28);head=`${P[0]} Near ${P[1]}`;}
+    if(head)list.innerHTML=`<h4><span>${head}</span><a href="#map" id="clearsel">show all</a></h4>`;
+    if(!rows.length)list.insertAdjacentHTML('beforeend',`<div class="empty">Nothing here with these filters — try another day or category.</div>`);
+    rows.forEach(e=>{const [col,em]=CAT[e.c];const k=e.ll[0].toFixed(3)+","+e.ll[1].toFixed(3);const li=document.createElement('div');li.className='evitem';li.innerHTML=`<div class="dot" style="background:${col}22">${em}</div><div><b>${e.n}</b><span>${e.w}</span><span>${e.v} · ${e.p}</span><span class="go">Show on map →</span></div>`;li.onclick=()=>{sel=k;selPoi=null;const g=groups[k];focus(g.x,g.y,4);render();};list.appendChild(li);});
+    document.getElementById('evcount').textContent=rows.length+' event'+(rows.length===1?'':'s')+(head?' here.':' on the map.');
+    const cs=document.getElementById('clearsel');if(cs)cs.onclick=ev=>{ev.preventDefault();sel=null;selPoi=null;render();};
   }
-  document.querySelectorAll('.evpin').forEach(p=>p.addEventListener('click',()=>{sel=(sel===p.dataset.k)?null:p.dataset.k;render();}));
-  document.getElementById('legend').innerHTML=Object.entries(CAT).map(([k,[c,e]])=>`<span><i style="background:${c}"></i>${e} ${k[0].toUpperCase()+k.slice(1)}</span>`).join('');
+  document.querySelectorAll('.evpin').forEach(p=>{p.addEventListener('click',e=>{e.stopPropagation();sel=(sel===p.dataset.k)?null:p.dataset.k;selPoi=null;if(sel){const g=groups[sel];focus(g.x,g.y,Math.max(T.k,3.2));}render();});
+    p.addEventListener('pointerenter',e=>{const g=groups[p.dataset.k];const names=g.items.slice(0,3).map(i=>i.n).join(' · ');showTip(`<b>${g.v}</b><span class="sub">${names}${g.items.length>3?' …':''}</span><span class="cnt">${g.items.length} event${g.items.length>1?'s':''} — tap to see</span>`,e.clientX,e.clientY);});
+    p.addEventListener('pointerleave',hideTip);});
+  document.querySelectorAll('.poi').forEach(p=>{const P=POI[+p.dataset.i];p.addEventListener('click',e=>{e.stopPropagation();selPoi=(selPoi===+p.dataset.i)?null:+p.dataset.i;sel=null;if(selPoi!==null)focus(X(P[3]),Y(P[2]),Math.max(T.k,3));render();});
+    p.addEventListener('pointerenter',e=>showTip(`<b>${P[0]} ${P[1]}</b><span class="sub">${P[4]}</span>`,e.clientX,e.clientY));p.addEventListener('pointerleave',hideTip);});
+  document.getElementById('catfilter').innerHTML=Object.entries(CAT).map(([k,[c,e]])=>`<button class="chip" data-cat="${k}" type="button" style="--c:${c}">${e} ${k[0].toUpperCase()+k.slice(1)}</button>`).join('');
+  document.querySelectorAll('#catfilter .chip').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.contains('on');document.querySelectorAll('#catfilter .chip').forEach(x=>x.classList.remove('on'));cat=on?null:b.dataset.cat;if(!on)b.classList.add('on');render();}));
   document.querySelectorAll('#dayfilter .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#dayfilter .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');day=b.dataset.day;render();}));
-  render();
+  document.getElementById('mapq').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();sel=null;render();});
+  document.getElementById('legend').innerHTML=Object.entries(CAT).map(([k,[c,e]])=>`<span><i style="background:${c}"></i>${e} ${k[0].toUpperCase()+k.slice(1)}</span>`).join('');
+  const snow=document.getElementById('snow'),sb=document.getElementById('snowbtn');sb.onclick=()=>{const on=snow.style.display==='none';snow.style.display=on?'':'none';sb.classList.toggle('on',on);};
+  apply();render();
 })();
 </script>
 </body>
