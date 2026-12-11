@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Ccircle cx='80' cy='80' r='72' fill='%23142a4f'/%3E%3Ccircle cx='80' cy='80' r='72' fill='none' stroke='%23f4b63f' stroke-width='6'/%3E%3Ccircle cx='80' cy='58' r='17' fill='%23ffd166'/%3E%3Cpath d='M30 128C50 110 62 108 80 100' stroke='%23e2573b' stroke-width='8' fill='none' stroke-linecap='round'/%3E%3Cpath d='M130 128C110 110 98 108 80 100' stroke='%235aa9e6' stroke-width='8' fill='none' stroke-linecap='round'/%3E%3Cpath d='M80 100v34' stroke='%239ad0ff' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -226,6 +227,30 @@
   .cta .deco span{position:absolute;border-radius:50%;background:#fff;animation:rise 9s linear infinite}
   @keyframes rise{from{transform:translateY(120%)}to{transform:translateY(-140%)}}
 
+  /* ===== map ===== */
+  .mapsec{background:#fff;border-top:1px solid var(--line)}
+  .maphead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+  .maphead .sec-head{margin-bottom:0}
+  .dayfilter{display:flex;gap:8px;flex-wrap:wrap}
+  .dayfilter .chip.on{background:var(--red);border-color:var(--red)}
+  .maplayout{display:grid;grid-template-columns:1.4fr .8fr;gap:18px;height:620px}
+  #wpgmap{height:100%;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;background:var(--sky-2)}
+  .evlist{height:100%;overflow:auto;border:1px solid var(--line);border-radius:var(--r);padding:10px;background:var(--cream)}
+  .evitem{display:grid;grid-template-columns:38px 1fr;gap:10px;padding:10px 12px;border-radius:14px;cursor:pointer;transition:background .2s}
+  .evitem:hover,.evitem.on{background:#fff;box-shadow:0 6px 18px rgba(20,33,61,.08)}
+  .evitem .dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:1.1rem;color:#fff}
+  .evitem b{display:block;font-size:.95rem;line-height:1.3}
+  .evitem span{display:block;font-size:.8rem;color:var(--muted)}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:.82rem;color:var(--muted)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .mapnote{font-size:.82rem;color:var(--muted);margin-top:8px}
+  .pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.3);display:grid;place-items:center}
+  .pin span{transform:rotate(45deg);font-size:14px;line-height:1}
+  .leaflet-popup-content{font-family:var(--sans);font-size:.9rem;line-height:1.45}
+  .leaflet-popup-content b{font-size:1rem}
+  .leaflet-popup-content-wrapper{border-radius:14px}
+  @media(max-width:860px){.maplayout{grid-template-columns:1fr;height:auto}#wpgmap{height:420px}.evlist{height:360px}}
+
   footer{padding:40px 0 50px;color:var(--muted);font-size:.88rem}
   footer .top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:18px}
   footer .links{display:flex;gap:18px;flex-wrap:wrap}
@@ -243,6 +268,7 @@
     </a>
     <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
     <nav id="nav">
+      <a href="#map">Events map</a>
       <a href="#directory">Event directory</a>
       <a href="#meetups">Small-group hangs</a>
       <a href="#pricing">Membership</a>
@@ -277,6 +303,28 @@
       <span>Festivals</span><span>Live music</span><span>Comedy nights</span><span>Markets &amp; pop-ups</span><span>Skating at The Forks</span><span>Jets &amp; Goldeyes games</span><span>Gallery openings</span><span>Food trucks</span><span>Trivia</span><span>Board-game cafés</span><span>Theatre</span><span>River walks</span><span>Workshops</span><span>Patio season</span>
     </div>
   </div>
+
+  <!-- EVENTS MAP -->
+  <section id="map" class="mapsec">
+    <div class="wrap">
+      <div class="maphead">
+        <div class="sec-head rv">
+          <span class="eyebrow">Live this week · Dec 11–13, 2026</span>
+          <h2>Winnipeg, on one map.</h2>
+          <p class="lead">Every public event we found for this week, pinned where it happens. Tap a pin or an item in the list; filter by day.</p>
+        </div>
+        <div class="dayfilter rv" id="dayfilter">
+          <button class="chip on" data-day="all" type="button">All</button><button class="chip" data-day="fri" type="button">Fri 11</button><button class="chip" data-day="sat" type="button">Sat 12</button><button class="chip" data-day="sun" type="button">Sun 13</button><button class="chip" data-day="ongoing" type="button">Ongoing</button>
+        </div>
+      </div>
+      <div class="maplayout rv">
+        <div id="wpgmap" aria-label="Map of Winnipeg events"></div>
+        <div class="evlist" id="evlist"></div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <p class="mapnote"><span id="evcount"></span> Listings compiled from public event calendars (To Do Canada, Tourism Winnipeg, venue sites) on Dec 11, 2026. Always check the venue before you go. Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+    </div>
+  </section>
 
   <!-- TWO PATHS -->
   <section id="how">
@@ -512,6 +560,38 @@
   document.querySelectorAll('#chips .chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('#chips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');}));
   // close mobile nav on click
   document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+  const EV=[{"n":"Pancakes & Pajamas With Santa","w":"Sat Dec 12 · 8:00 am–2:00 pm","v":"Manitoba Children's Museum, 45 Forks Market Rd","p":"$20 + GST","c":"family","d":"sat","ll":[49.88756,-97.12822]},{"n":"Nutcracker Prince's Royal Tea Party","w":"Sun Dec 13 · 1:00–3:00 pm","v":"Dalnavert Museum, 61 Carlton St","p":"$10–12","c":"family","d":"sun","ll":[49.88599,-97.14183]},{"n":"A Very Merry Second Saturday","w":"Sat Dec 12 · 10:00 am–4:00 pm","v":"Dalnavert Museum, 61 Carlton St","p":"Free","c":"family","d":"sat","ll":[49.8858,-97.14098]},{"n":"Deck the Halls of Dalnavert: Victorian Christmas Tour","w":"Dec 3–31 · 12:30 & 2:30 pm","v":"Dalnavert Museum, 61 Carlton St","p":"$9.54–10.60","c":"arts","d":"ongoing","ll":[49.88552,-97.14238]},{"n":"Santa Photos","w":"Nov 13–Dec 24","v":"Kildonan Place, 1555 Regent Ave W","p":"$19.99–59.99","c":"family","d":"ongoing","ll":[49.89847,-97.06116]},{"n":"Santa Shops Local","w":"Dec 11–13 & 18–20","v":"Kildonan Place, 1555 Regent Ave W","p":"Free","c":"market","d":"ongoing","ll":[49.89828,-97.06031]},{"n":"Canad Inns Winter Wonderland","w":"Nov 27–Jan 2 · drive-through lights","v":"Red River Exhibition Park, 3977 Portage Ave","p":"$30 per vehicle","c":"outdoors","d":"ongoing","ll":[49.88864,-97.3314]},{"n":"The Magic of Christmas at Deer Meadow Farms","w":"Nov 27–Jan 3 · 6:00–10:00 pm","v":"Deer Meadow Farms, 21155 Springfield Rd","p":"$25–45","c":"outdoors","d":"ongoing","ll":[49.93818,-97.07042]},{"n":"Zoo Lights","w":"Nov 20–Jan 3","v":"Assiniboine Park Zoo, 2595 Roblin Blvd","p":"$13.50–18 + GST","c":"outdoors","d":"ongoing","ll":[49.86849,-97.24075]},{"n":"Thomas Dambo's TROLLS: Save the Humans","w":"Nov 14–Feb 13","v":"Assiniboine Park Zoo, 2595 Roblin Blvd","p":"With zoo admission","c":"arts","d":"ongoing","ll":[49.8683,-97.2399]},{"n":"Eaton's Fairytale Vignettes","w":"Nov 14–Jan 3","v":"Children's Museum, 45 Forks Market Rd","p":"With admission","c":"family","d":"ongoing","ll":[49.88737,-97.12737]},{"n":"Voyage of the Stars – Planetarium Show","w":"Sat Dec 12 & Sun Dec 13","v":"Manitoba Museum, 190 Rupert Ave","p":"Museum admission","c":"family","d":"sat","ll":[49.90006,-97.1363]},{"n":"Santa's Village","w":"Sat Dec 12 · 9:30 am, 11:30 am & 2:00 pm","v":"CCFM, 340 Provencher Blvd","p":"$8–12","c":"family","d":"sat","ll":[49.89351,-97.11403]},{"n":"Kids Nature Craft","w":"Sun Dec 13 · 12:30–3:30 pm","v":"FortWhyte Alive, 1961 McCreary Rd","p":"With admission","c":"family","d":"sun","ll":[49.81909,-97.22496]},{"n":"Tales from the Touch Museum","w":"Sat Dec 12 · 1:00–2:30 pm","v":"FortWhyte Alive, 1961 McCreary Rd","p":"With admission","c":"family","d":"sat","ll":[49.8189,-97.22411]},{"n":"Alive in the Woods","w":"Sat Dec 12 · 9:00 am–5:00 pm","v":"FortWhyte Alive, 1961 McCreary Rd","p":"With admission","c":"outdoors","d":"sat","ll":[49.81862,-97.22551]},{"n":"Christmas Gift Making: Bandsaw Boxes","w":"Sat Dec 12 · 9:00 am–4:00 pm","v":"FortWhyte Farms, 1961 McCreary Rd","p":"$140–150","c":"workshop","d":"sat","ll":[49.81959,-97.22546]},{"n":"Moonlit Melodies","w":"Fri Dec 11 · 7:00–9:00 pm","v":"Buffalo Crossing, FortWhyte Alive, 2505 McGillivray Blvd","p":"$17–20","c":"music","d":"fri","ll":[49.81644,-97.21829]},{"n":"JP Hoe Hoe Hoe Holiday Show","w":"Fri Dec 11 & Sat Dec 12 · 8:00 pm","v":"Burton Cummings Theatre, 364 Smith St","p":"$29.50–69.50","c":"music","d":"fri","ll":[49.89581,-97.14366]},{"n":"Jazz Winnipeg's Big Winter Warm-Up","w":"Fri Dec 11 · 7:30 pm","v":"Park Theatre, 698 Osborne St","p":"$35.71","c":"music","d":"fri","ll":[49.86226,-97.13165]},{"n":"The JP Hoe Hoe Hoe After Party","w":"Sat Dec 12 · 10:30 pm–3:00 am","v":"Park Theatre, 698 Osborne St","p":"$12.55 adv / $15 door","c":"music","d":"sat","ll":[49.86207,-97.1308]},{"n":"Heel Appeal Presents: LIMELIGHT","w":"Sun Dec 13 · 6:00 pm","v":"Park Theatre, 698 Osborne St","p":"$35.71","c":"arts","d":"sun","ll":[49.86179,-97.1322]},{"n":"WSO: How the Grinch Stole Christmas in Concert","w":"Sat Dec 12 · 7:30 pm & Sun Dec 13 · 2:00 pm","v":"Centennial Concert Hall, 555 Main St","p":"$27–92","c":"music","d":"sat","ll":[49.89941,-97.13704]},{"n":"Rockin' Elvis Christmas with Rory Allen","w":"Sun Dec 13 · 7:00 pm","v":"Club Regent Event Centre, 1425 Regent Ave W","p":"From $30","c":"music","d":"sun","ll":[49.89662,-97.04518]},{"n":"Christmas with The Phil: Star of Wonder","w":"Sun Dec 13 · 3:00 & 7:00 pm","v":"Crescent Fort Rouge United Church, 525 Wardlaw Ave","p":"See website","c":"music","d":"sun","ll":[49.8752,-97.14924]},{"n":"The Stray Horns: Ella's Swingin' Christmas","w":"Sun Dec 13 · 8:00 pm","v":"Fort Garry Hotel, 222 Broadway","p":"$21.93","c":"music","d":"sun","ll":[49.88795,-97.13689]},{"n":"MyrrHvana's Greatest Hits: Bicycle Face Christmas","w":"Fri Dec 11 · 8:00–11:00 pm","v":"West End Cultural Centre, 586 Ellice Ave","p":"$25–30","c":"music","d":"fri","ll":[49.89262,-97.15851]},{"n":"Seussical","w":"Dec 4–23","v":"Manitoba Theatre for Young People, 2 Forks Market Rd","p":"$26–36","c":"arts","d":"ongoing","ll":[49.88824,-97.1308]},{"n":"Anne of Green Gables: The Musical","w":"Nov 25–Dec 20","v":"John Hirsch Mainstage, 174 Market Ave","p":"$30–102","c":"arts","d":"ongoing","ll":[49.89851,-97.13677]},{"n":"Once Upon an African Christmas","w":"Sat Dec 12 · 6:00–9:00 pm","v":"St. Boniface Cathedral Parish Ballroom, 180 Ave de la Cathédrale","p":"$30","c":"music","d":"sat","ll":[49.88932,-97.12171]},{"n":"The Jury Experience: The Killer AI","w":"Sat Dec 12","v":"Winnipeg Art Gallery, 300 Memorial Blvd","p":"From $32.40","c":"arts","d":"sat","ll":[49.88944,-97.15053]},{"n":"Cannes Lions Festival of Creativity (screening)","w":"Fri Dec 11 · 7:00 pm","v":"WAG-Qaumajuq, 300 Memorial Blvd","p":"$17","c":"arts","d":"fri","ll":[49.88925,-97.14968]},{"n":"Canada Life Free Sundays","w":"Sun Dec 13 · 11:00 am–5:00 pm","v":"WAG-Qaumajuq, 300 Memorial Blvd","p":"Free","c":"arts","d":"sun","ll":[49.88897,-97.15108]},{"n":"Staycation: The Art of Being Here (last day)","w":"Until Sun Dec 13","v":"WAG-Qaumajuq, 300 Memorial Blvd","p":"Admission; free Dec 13","c":"arts","d":"ongoing","ll":[49.88994,-97.15103]},{"n":"The History of the Jewish People… In 54 Minutes!","w":"Dec 9–13 · Sat 8:00 pm, Sun 3:00 pm","v":"Berney Theatre, 123 Doncaster St","p":"See website","c":"arts","d":"sat","ll":[49.87128,-97.20955]},{"n":"Manitoba Moose vs. Iowa Wild","w":"Sat Dec 12 & Sun Dec 13 · 2:00 pm","v":"Canada Life Centre, 300 Portage Ave","p":"$27–45","c":"sports","d":"sat","ll":[49.89259,-97.14374]},{"n":"Borealis Beading Circle","w":"Sun Dec 13 · 1:00–4:00 pm","v":"Explore Indigenous, The Forks Market","p":"Free","c":"workshop","d":"sun","ll":[49.88704,-97.13131]},{"n":"Gold Relief Workshop","w":"Sat Dec 12 · 3:30–5:30 pm","v":"Cartizan Studio, 115-25 Forks Market Rd","p":"$45","c":"workshop","d":"sat","ll":[49.88718,-97.12983]},{"n":"Metallic Ornament Watercolour Workshop","w":"Sat Dec 12","v":"Cartizan Studio, 115-25 Forks Market Rd","p":"From $45","c":"workshop","d":"sat","ll":[49.88699,-97.12898]},{"n":"Ukrainian Cross Stitch Embroidery Workshop (Folklorama 365)","w":"Sat Dec 12 · 9:30 am–12:30 pm","v":"The Leaf, 145 The Leaf Way","p":"$60 + GST","c":"workshop","d":"sat","ll":[49.86971,-97.22422]},{"n":"Watt a Season!","w":"Tue–Sat until Jan 9","v":"Manitoba Electrical Museum, 680 Harrow St","p":"Free–$7","c":"family","d":"ongoing","ll":[49.85593,-97.15512]},{"n":"Christmas Cargo","w":"Until Dec 14","v":"Royal Aviation Museum of Western Canada, 2088 Wellington Ave","p":"Regular admission","c":"family","d":"ongoing","ll":[49.90131,-97.22523]},{"n":"Burlesque in the Basement: Holiday Showcase","w":"Sat Dec 12","v":"The Basement, 3740 Portage Ave","p":"See website","c":"arts","d":"sat","ll":[49.88109,-97.31772]},{"n":"Matt O'Brien (comedy)","w":"Dec 8–12","v":"Rumor's Comedy Club, 2025 Corydon Ave","p":"See website","c":"comedy","d":"ongoing","ll":[49.86728,-97.21184]},{"n":"Grandpa's Home Alone (dinner theatre)","w":"Until Jan 10","v":"Destination Dinner Stage, 1824 Pembina Hwy","p":"$79.05","c":"arts","d":"ongoing","ll":[49.82412,-97.15167]}];
+  const CAT={music:["#c1452c","🎶"],family:["#f4b63f","🎈"],arts:["#7c6bd0","🎭"],outdoors:["#2a9d8f","🌲"],workshop:["#e76f51","✂️"],sports:["#1d4ed8","🏒"],market:["#b5838d","🛍️"],comedy:["#ff8c42","🎤"]};
+  const map=L.map('wpgmap',{scrollWheelZoom:false}).setView([49.885,-97.15],12);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
+  const layer=L.layerGroup().addTo(map);
+  const list=document.getElementById('evlist');
+  let markers=[];
+  function icon(c){const [col,em]=CAT[c]||["#555","📍"];return L.divIcon({className:'',html:`<div class="pin" style="background:${col}"><span>${em}</span></div>`,iconSize:[30,30],iconAnchor:[15,30],popupAnchor:[0,-30]});}
+  function render(day){
+    layer.clearLayers();list.innerHTML='';markers=[];
+    const rows=day==='all'?EV:EV.filter(e=>e.d===day||(day!=='ongoing'&&e.d==='ongoing'));
+    rows.forEach((e,i)=>{
+      const [col,em]=CAT[e.c]||["#555","📍"];
+      const m=L.marker(e.ll,{icon:icon(e.c)}).bindPopup(`<b>${e.n}</b><br>${e.w}<br><span style="color:#5d6478">${e.v}</span><br><b style="color:${col}">${e.p}</b>`);
+      layer.addLayer(m);markers.push(m);
+      const li=document.createElement('div');li.className='evitem';li.innerHTML=`<div class="dot" style="background:${col}">${em}</div><div><b>${e.n}</b><span>${e.w}</span><span>${e.v} · ${e.p}</span></div>`;
+      li.onclick=()=>{document.querySelectorAll('.evitem').forEach(x=>x.classList.remove('on'));li.classList.add('on');map.flyTo(e.ll,15,{duration:.8});m.openPopup();};
+      m.on('click',()=>{document.querySelectorAll('.evitem').forEach(x=>x.classList.remove('on'));li.classList.add('on');li.scrollIntoView({block:'nearest',behavior:'smooth'});});
+      list.appendChild(li);
+    });
+    document.getElementById('evcount').textContent=rows.length+' events shown.';
+    if(rows.length){map.fitBounds(L.featureGroup(markers).getBounds().pad(.12));}
+  }
+  document.getElementById('legend').innerHTML=Object.entries(CAT).map(([k,[c,e]])=>`<span><i style="background:${c}"></i>${e} ${k[0].toUpperCase()+k.slice(1)}</span>`).join('');
+  document.querySelectorAll('#dayfilter .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#dayfilter .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(b.dataset.day);}));
+  render('all');
+  new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){map.invalidateSize();o.disconnect();}})},{threshold:.2}).observe(document.getElementById('wpgmap'));
+})();
 </script>
 </body>
 </html>
